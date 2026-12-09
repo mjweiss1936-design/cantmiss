@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eff3f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111923" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Can't-Miss">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<title>Can't-Miss Cases • PMHNP</title>
+<style>
+:root{color-scheme:light dark;--bg:#eff3f7;--card:#fff;--text:#142338;--muted:#526579;--line:#d3dce5;--accent:#155a79;--onaccent:#fff;--soft:#e6f3f8;--good:#176f52;--bad:#ab413a;--okbg:#d8f3e5;--okfg:#145a3b;--badbg:#ffe0dd;--badfg:#8f2a2a;--tipbg:#fff6d9;--tipline:#f0d27a;--warnbg:#fff1e0;--warnline:#f1b878;--hot:#ffe7c2;--hotfg:#7a4300;
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#111923;--card:#1c2938;--text:#f1f5f9;--muted:#b0bfd0;--line:#435368;--accent:#90d7ee;--onaccent:#0d2230;--soft:#243d4e;--good:#8fe4bd;--bad:#ffb4ad;--okbg:#173f2c;--okfg:#a6ecc7;--badbg:#4a2323;--badfg:#ffbab4;--tipbg:#3a3214;--tipline:#7a6526;--warnbg:#3d2a14;--warnline:#8a5a22;--hot:#4a3412;--hotfg:#ffd59a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main,.foot{max-width:620px;margin:0 auto;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+main{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:28px}
+.foot{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+button,input{font:inherit;color:var(--text)}
+button{font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,.media:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(hover:hover){button:not(:disabled):hover{border-color:var(--accent)}}
+a{color:var(--accent)}
+.primary{background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:750}
+.big{width:100%;min-height:52px;font-size:17px;border-radius:16px;margin-top:12px}
+.ghost{background:transparent;border-color:transparent;color:var(--accent);font-weight:700;padding:6px 8px}
+.muted{color:var(--muted)}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.kick{margin:0 0 6px;font:800 11.5px/1.3 var(--round);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:12px;box-shadow:0 8px 24px #0000000a}
+
+/* ---------- home ---------- */
+.hero h1{margin:4px 0 0;font:800 clamp(25px,7vw,33px)/1.12 var(--round);letter-spacing:-.02em}
+.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13.5px;font-weight:700}
+.track{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--line);margin:8px 0 2px}
+.track span{height:100%;transition:width .3s}
+.how{margin:14px 0 0;font-size:14.5px;line-height:1.5}
+.how ol{margin:6px 0 0;padding-left:22px}
+.how li{margin:3px 0}
+.crow{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;width:100%;padding:9px 12px 9px 9px;margin-top:8px;text-align:left;border-radius:18px}
+.crow img{width:62px;height:62px;border-radius:13px;object-fit:cover;display:block}
+.crow img.blur{filter:blur(5px) saturate(.5);transform:scale(1.04)}
+.thumb{width:62px;height:62px;border-radius:13px;overflow:hidden}
+.crow b{display:block;font:750 15.5px/1.25 var(--round)}
+.crow small{display:block;color:var(--muted);font-size:13px;line-height:1.3;margin-top:2px}
+.badge{font-size:20px;min-width:28px;text-align:center}
+
+/* ---------- case ---------- */
+.top{display:flex;align-items:center;gap:6px;margin:-4px 0 8px}
+.top .pos{flex:1;text-align:center;font:750 13px/1.2 var(--round);color:var(--muted)}
+.media{position:relative;width:min(100%,46vh,560px);aspect-ratio:1/1;margin:0 auto;border-radius:24px;overflow:hidden;background:#8882;box-shadow:0 12px 30px #0000001f}
+.media img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
+.media img.hide{opacity:0}
+.cap{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:14px;background:rgba(14,28,44,.84);color:#fff;font:750 15px/1.3 var(--round);text-align:center;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:rgba(8,18,30,.74);color:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
+.wait.on{opacity:1;pointer-events:auto;cursor:pointer}
+.hg{font-size:56px;line-height:1}
+.wait.on .hg{animation:flip 1.2s ease-in-out infinite}
+.wt{font:800 clamp(22px,6.5vw,28px)/1.2 var(--round);text-align:center;padding:0 16px}
+.wbar{width:170px;height:6px;border-radius:3px;background:#ffffff40;overflow:hidden}
+.wbar span{display:block;height:100%;width:0;background:#fff}
+.wait.on .wbar span{animation:fill var(--wdur,1.9s) linear forwards}
+.wait small{font-size:12px;opacity:.75}
+.credit{font-size:11.5px;color:var(--muted);text-align:center;margin:6px 6px 0;line-height:1.35}
+.chart{display:grid;gap:5px;font-size:15.5px;line-height:1.4}
+.chart .r{display:grid;grid-template-columns:26px 1fr;gap:4px}
+.chart.compact{font-size:13.5px;gap:2px;padding:10px 14px}
+.chart.compact .kick{margin-bottom:2px}
+.when{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:999px;background:var(--soft);font:800 13px/1.3 var(--round);color:var(--accent)}
+.scene{margin:0;font-size:17px;line-height:1.5}
+.vit{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vit span{font:750 13px/1 var(--round);padding:7px 10px;border-radius:999px;background:var(--soft)}
+.vit span.hot{background:var(--hot);color:var(--hotfg)}
+.clip{margin-top:12px}
+.clip p{margin:0 0 6px;font:750 14px/1.3 var(--round)}
+.clip img.pic{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:47% 57%;border-radius:16px;display:block}
+.clip video{width:100%;border-radius:16px;background:#000;display:block}
+.hint{margin:-2px 0 4px;font-size:14px;color:var(--muted)}
+.ord{border:1.5px solid var(--line);border-radius:16px;padding:11px 12px;margin-top:9px}
+.ord p{margin:0 0 9px;font-size:15.5px;line-height:1.42}
+.ord .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ord .two button{font-weight:750;min-height:46px}
+.ord.done{border-color:var(--good);background:var(--okbg)}
+.ord.done .two{display:none}
+.ord .say{font:750 14px/1.35 var(--round);margin-top:7px}
+.ord .say.ok{color:var(--good);margin-top:0}
+.ord .say.bad{color:var(--bad)}
+button.wrong{border-color:var(--bad);color:var(--bad);animation:shake .35s}
+.fld{margin-top:14px}
+.fld:first-of-type{margin-top:4px}
+.lbl{display:block;font:750 15.5px/1.3 var(--round);margin-bottom:6px}
+input.ans{width:100%;font-size:17px;padding:11px 13px;border:1.5px solid var(--line);border-radius:13px;background:var(--card);min-height:50px;-webkit-appearance:none;appearance:none}
+input.ans:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+input.ans.ok{border-color:var(--good);background:var(--okbg);color:var(--okfg);font-weight:700}
+input.ans.bad{border-color:var(--bad);animation:shake .35s}
+.note{font-size:14px;line-height:1.4;margin-top:6px}
+.note:empty{display:none}
+.note.ok{color:var(--good);font-weight:700}
+.note.bad{color:var(--bad)}
+.note.tip{background:var(--tipbg);border:1px solid var(--tipline);border-radius:10px;padding:7px 10px}
+.mn{display:grid;gap:8px}
+.mnrow{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:start}
+.mnL{display:grid;place-items:center;height:50px;border-radius:13px;background:var(--accent);color:var(--onaccent);font:900 23px/1 var(--round)}
+.mnrow .note{grid-column:2}
+.nine{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nine button{min-height:50px;font-weight:750;border-width:1.5px}
+.nine button.sel{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.nine button.ok{border-color:var(--good);background:var(--okbg);color:var(--okfg)}
+.nine button.bad{border-color:var(--bad);color:var(--bad);animation:shake .35s}
+.msg{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--tipbg);border:1px solid var(--tipline);font-size:15px;line-height:1.45}
+.msg p{margin:0 0 10px}
+.msg .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msg .two button{font-weight:750}
+.res h2{margin:0 0 8px;font:800 20px/1.25 var(--round)}
+.okfig{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;margin:0 0 6px}
+.okfig img{width:84px;height:84px;border-radius:16px;object-fit:cover}
+.okfig p{margin:0;font:750 15px/1.35 var(--round)}
+.why{margin:8px 0 0;padding-left:20px;font-size:15.5px;line-height:1.5}
+.why li{margin:5px 0}
+.ninewhy{margin:10px 0 0;font-size:15px}
+.ords{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:7px;font-size:14.5px;line-height:1.4}
+.ords li{display:grid;grid-template-columns:24px 1fr;gap:4px}
+.ords small{display:block;color:var(--muted);font-size:13.5px}
+.miss{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--warnbg);border:1px solid var(--warnline);font-weight:650;font-size:15px;line-height:1.45}
+.src{font-size:13px;color:var(--muted);margin:10px 0 0}
+.sumrow{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translate(-50%,-12px);max-width:min(92vw,440px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.4;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;font-size:13px}
+.foot p{margin:8px 0}
+.savebtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.savebtns .wide{grid-column:1/-1}
+.danger{color:var(--bad);border-color:currentColor;font-weight:650}
+.refresh button{width:100%;font-weight:700;color:var(--accent);margin-top:6px}
+body.incase .foot{display:none}
+
+.brainpop{position:fixed;left:50%;top:0;z-index:60;width:136px;height:160px;margin-left:-68px;pointer-events:none;opacity:0;background:url(brain.webp?v=2) 0 0/600% 500% no-repeat;filter:drop-shadow(0 8px 12px rgba(0,0,0,.18))}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes flip{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(180deg)}}
+@keyframes fill{to{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<footer class="foot" id="foot">
+  <p id="saveStatus" class="muted"></p>
+  <div class="savebtns">
+    <button id="copyCode" type="button">📋 Copy backup code</button>
+    <button id="restore" type="button">↩︎ Restore from code</button>
+    <button id="reset" class="danger wide" type="button">Clear saved progress (cookie)</button>
+  </div>
+  <p class="muted">Progress is kept in a cookie on this device (with a browser-storage copy). Safari can erase site data after about a week without a visit, so add the page to your Home Screen and copy a backup code now and then.</p>
+  <p class="muted">Cases are original study prompts. Facts and page numbers come from the <em>PMHNP Review and Resource Manual</em>, 5th ed. (Neal; ANA/APNA). Treatment details the manual doesn't cover follow standard references such as the APA schizophrenia guideline. Check doses against current references before using anything in practice.</p>
+  <p class="muted">Patient pictures are AI-generated (Grok). Clonus video: <a href="https://commons.wikimedia.org/wiki/File:ClonusfromSS_(edited).webm">David Juurlink</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons, converted to MP4. Dilated pupils: <a href="https://commons.wikimedia.org/wiki/File:Dilated_pupils_2006_(cropped).jpg">Nutschig at English Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons, resized.</p>
+  <div class="refresh"><button id="refreshApp" type="button">🔄 Refresh to get the latest version</button></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* ======================================================================
+   CASE DATA. Keep ids stable: saved progress is keyed by id. Add new cases with the next id.
+   Each case: present the patient → give the drug → time passes → symptom picture → (team's ideas to stop or allow)
+   → type the drug that treats it + what the first drug caused (+ mnemonic words) + 911 yes/no.
+   drug: accepted drug ids · drugOk: also accepted, with a note · half: on the right track (no penalty) · not: why a wrong drug is wrong
+   syn: accepted syndrome ids · synNot: why a wrong syndrome is wrong · nine: true if 911 is needed
+   ====================================================================== */
+const IMG={
+  okay:"resources/im okay.jpg", neck:"resources/ahh my neck.jpg", eyes:"resources/eyes up.jpg", jaw:"resources/lockjaw.jpg",
+  aka:"resources/aka.jpg", ss:"resources/seratonin syndrome.jpg", unc:"resources/uncomfortable.jpg", dis:"resources/distressed.jpg", pupils:"commons/pupils.jpg"
+};
+const OKAY_ALT="Your patient: a calm man in a gray T-shirt.";
+const BENZOS=["lorazepam","clonazepam","diazepam","midazolam","alprazolam","chlordiazepoxide"];
+const APS=["haloperidol","fluphenazine","chlorpromazine","olanzapine","quetiapine","risperidone","aripiprazole","lurasidone","ziprasidone","clozapine","prochlorperazine","metoclopramide"];
+const SEROS=["sertraline","fluoxetine","linezolid","tramadol","meperidine","methyleneblue","dextromethorphan","fentanyl"];
+const all=(ids,note)=>Object.fromEntries(ids.map(i=>[i,note]));
+const DYS_OK={benztropine:"Diphenhydramine 50 mg IM works too.",diphenhydramine:"Benztropine 1–2 mg IM works too."};
+
+const CASES=[
+{id:1, menu:"Haloperidol for a first episode of psychosis", name:"Acute dystonia (torticollis)",
+ img:IMG.neck, alt:"A grimacing man whose head is pulled to one side, with a tense, bulging neck muscle.",
+ who:"34-year-old man", dx:"First episode of psychosis: hearing voices, not sleeping", meds:"None",
+ give:"💊 Start haloperidol 5 mg twice daily", gave:"Haloperidol 5 mg twice daily started", wait:"2 days pass…", when:"2 days later",
+ scene:"He walks back into your clinic grimacing. His head is pulled hard to one side and he can't turn it back. The neck muscle is rock-hard and painful. He's alert, talking, and breathing comfortably.",
+ vit:["🌡️ 98.4 °F","❤️ 96","BP 128/82","💨 RR 16","SpO₂ 99%"],
+ cause:"the haloperidol",
+ orders:[
+  {t:"Your colleague: “He's posturing because he's psychotic. Give another haloperidol 5 mg IM.”", ok:false,
+   clue:"Look again: this started 2 days after a new high-potency antipsychotic, and it hurts.",
+   why:"More haloperidol makes dystonia worse. Psychotic posturing isn't painful and doesn't start on day 2 of a new D2 blocker."},
+  {t:"Your nurse: “Let's keep him in clinic for an hour after treatment to make sure it doesn't come back.”", ok:true,
+   clue:"Is watching him after treatment risky?", why:"Good: dystonia can return as the first dose wears off."}],
+ drug:["benztropine","diphenhydramine"], also:DYS_OK,
+ drugOk:{trihexyphenidyl:"✓ Trihexyphenidyl is an anticholinergic too, but it's oral only. A benztropine or diphenhydramine shot works within minutes."},
+ not:{propranolol:"Propranolol is for akathisia (restless pacing), not a fixed, painful spasm.",
+      dantrolene:"Dantrolene is for NMS: high fever, confusion, rigidity everywhere. His vitals are normal.",
+      ...all(APS,"More dopamine blockade makes dystonia worse.")},
+ syn:["dystonia","torticollis","oculogyric","trismus","laryngeal"], sign:["torticollis"], signName:"torticollis (neck)",
+ synNot:{anxiety:"Look at the timing: a painful twist 2 days after a new antipsychotic is a side effect, not psychosis or agitation.",
+         conversion:"This is a painful spasm 2 days after a new antipsychotic. Name the side effect."},
+ nine:false, nineWhy:"No 911: he's breathing comfortably, so treat him in clinic and watch him.",
+ okCap:"20 minutes after benztropine 2 mg IM: “It let go!”",
+ why:["A sustained, painful twist of the neck, eyes, jaw or back within hours to days of starting a D2 blocker is acute dystonia.",
+      "Give an anticholinergic as a shot: benztropine 1–2 mg IM or diphenhydramine 50 mg IM. It works within minutes; pills are too slow.",
+      "Then lower the haloperidol or switch, and give oral benztropine for a few days so the spasm doesn't come back.",
+      "Highest risk: young men starting a high-potency first-generation antipsychotic."],
+ miss:"Dystonia is often mistaken for agitation or psychotic posturing, and more antipsychotic makes it worse.",
+ src:"Manual pp. 95–96 (case study), 311 (EPS table)"},
+
+{id:2, menu:"Fluphenazine restarted for schizophrenia", name:"Oculogyric crisis (acute dystonia)",
+ img:IMG.eyes, alt:"A man in a clinic room with his eyes rolled up and his head tipped back.",
+ who:"28-year-old man", dx:"Schizophrenia. He stopped his medicine a month ago, and the voices are back", meds:"None now",
+ give:"💊 Start fluphenazine 5 mg twice daily", gave:"Fluphenazine 5 mg twice daily started", wait:"1 day passes…", when:"The next day",
+ scene:"His mother brings him in. His eyes rolled up this morning and are stuck there. He tips his head back to see you, can't look down, and is frightened. He's awake, answers every question, and is breathing comfortably.",
+ vit:["🌡️ 98.6 °F","❤️ 100","BP 132/84","💨 RR 18","SpO₂ 99%"],
+ cause:"the fluphenazine",
+ orders:[
+  {t:"Front desk: “He's having a seizure! Let's give him a seizure medicine.”", ok:false,
+   clue:"He's awake and answering you. Think about what you started yesterday.",
+   why:"He's awake and answering questions, so this isn't a seizure. It's a reaction to the new antipsychotic."},
+  {t:"Your colleague: “It's probably anxiety. Reassure him and send him home.”", ok:false,
+   clue:"Would reassurance unlock his eyes? Think about the timing.",
+   why:"Untreated, an oculogyric crisis can last hours and keep coming back."},
+  {t:"Your nurse: “Hold tonight's fluphenazine until you've seen him again.”", ok:true,
+   clue:"Is pausing the likely culprit risky?", why:"Good: hold it, then restart lower or switch to a lower-risk antipsychotic."}],
+ drug:["benztropine","diphenhydramine"], also:DYS_OK,
+ drugOk:{trihexyphenidyl:"✓ Trihexyphenidyl is an anticholinergic too, but it's oral only. A shot works within minutes."},
+ not:{levetiracetam:"He's awake and answering questions, so this isn't a seizure.", phenytoin:"He's awake and answering questions, so this isn't a seizure.",
+      ...all(BENZOS,"A benzodiazepine isn't the fix. He's awake, so it isn't a seizure; it's a drug reaction."),
+      ...all(APS,"More dopamine blockade makes dystonia worse.")},
+ syn:["dystonia","torticollis","oculogyric","trismus","laryngeal"], sign:["oculogyric"], signName:"an oculogyric crisis (eyes)",
+ synNot:{seizure:"He's awake and answers every question. This isn't a seizure.",
+         conversion:"It started the day after a new high-potency antipsychotic. Name the side effect.",
+         anxiety:"Anxiety doesn't lock the eyes upward. Think about what you started yesterday."},
+ nine:false, nineWhy:"No 911: he's alert and breathing well, so treat him in clinic.",
+ okCap:"15 minutes after diphenhydramine 50 mg IM: “I can look down again.”",
+ why:["Eyes forced upward and locked there, in an alert person, is an oculogyric crisis: a form of acute dystonia.",
+      "Any D2 blocker can cause it: high-potency antipsychotics like fluphenazine and haloperidol, and antiemetics like prochlorperazine and metoclopramide.",
+      "Treat it like any acute dystonia: diphenhydramine or benztropine IM now, then oral benztropine for a few days and a lower dose or a different antipsychotic."],
+ miss:"It can look like a seizure or a functional symptom. An alert patient on a new D2 blocker means dystonia.",
+ src:"Manual pp. 311 (EPS table), 312 (haloperidol: oculogyric crisis)"},
+
+{id:3, menu:"Haloperidol IM for agitation in the waiting room", name:"Acute dystonia of the jaw and throat",
+ img:IMG.jaw, alt:"A man with his jaw clenched tight and a strained, tense face.",
+ who:"31-year-old man", dx:"Acute mania with psychosis: yelling and pacing in your waiting room", meds:"None",
+ give:"💉 Give haloperidol 5 mg IM", gave:"Haloperidol 5 mg IM given", wait:"4 hours pass…", when:"4 hours later",
+ scene:"He went home calmer. Now his wife brings him back. His jaw is clamped shut and he can barely open his mouth. His voice is a strained whisper, and you hear a high-pitched sound every time he breathes in. He's frightened and keeps touching his throat.",
+ vit:["🌡️ 98.8 °F","❤️ 118|hot","BP 142/88","💨 RR 26|hot","SpO₂ 92%|hot"],
+ cause:"the haloperidol",
+ orders:[
+  {t:"Your colleague: “He's anxious. Give him lorazepam by mouth and let his wife take him home.”", ok:false,
+   clue:"Listen to his breathing. And can he even swallow a pill?",
+   why:"He can't swallow, and the high-pitched breathing (stridor) means his airway is narrowing. Pills and home are unsafe."},
+  {t:"Your nurse: “I'll stay right next to him and watch his breathing.”", ok:true,
+   clue:"Is staying close ever wrong here?", why:"Yes: never leave a patient with stridor alone."}],
+ drug:["benztropine","diphenhydramine"], also:DYS_OK,
+ drugOk:{trihexyphenidyl:"✓ Trihexyphenidyl is an anticholinergic, but it's a pill and he can't swallow. Give benztropine or diphenhydramine IM or IV."},
+ not:{epinephrine:"Epinephrine is for anaphylaxis (hives, swelling, low blood pressure). This is a muscle spasm from haloperidol.",
+      ...all(BENZOS,"Sedation doesn't open the throat, and a pill can't be swallowed."),
+      ...all(APS,"More dopamine blockade makes dystonia worse.")},
+ syn:["dystonia","torticollis","oculogyric","trismus","laryngeal"], sign:["trismus","laryngeal"], signName:"trismus with laryngeal dystonia (jaw and throat)",
+ synNot:{anxiety:"Anxiety doesn't clamp the jaw or make breathing high-pitched. Think about the shot 4 hours ago.",
+         anaphylaxis:"No hives, swelling or low blood pressure. It's a spasm from the haloperidol.",
+         tetanus:"Lockjaw hours after IM haloperidol is a drug reaction, not tetanus."},
+ nine:true, nineWhy:"Call 911: stridor and a falling oxygen level are an airway emergency, even after the shot.",
+ okCap:"In the ER after IV diphenhydramine: “I can breathe and talk.”",
+ why:["A jaw clamped shut (trismus) hours after IM haloperidol is acute dystonia.",
+      "A strained whisper and high-pitched breathing in (stridor) mean the throat muscles are in spasm too. Laryngeal dystonia is rare, but it can close the airway.",
+      "Give benztropine 2 mg or diphenhydramine 50 mg IM right away, call 911, and stay with him. The dose can be repeated.",
+      "Afterward: an oral anticholinergic for a few days and a lower-risk antipsychotic."],
+ miss:"Stridor after a D2 blocker is an airway emergency. Give the shot now and call 911. Never send him home with pills.",
+ src:"Manual pp. 95–96 (case study), 311 (EPS table)"},
+
+{id:4, menu:"Aripiprazole for newly diagnosed schizophrenia", name:"Akathisia",
+ img:IMG.aka, alt:"A man pacing across an empty room with a worried look.",
+ who:"42-year-old man", dx:"Schizophrenia, newly diagnosed", meds:"None",
+ give:"💊 Start aripiprazole 10 mg daily", gave:"Aripiprazole 10 mg daily started", wait:"2 weeks pass…", when:"2 weeks later",
+ scene:"At his follow-up he can't stay in the chair. He paces your office the whole visit. “I feel like I'm going to jump out of my skin. I can't stop moving.” His wife says he's “more anxious than ever.”",
+ vit:["🌡️ 98.2 °F","❤️ 92","BP 126/80","💨 RR 16"],
+ cause:"the aripiprazole",
+ orders:[
+  {t:"Your colleague: “He's more anxious and agitated. Raise the aripiprazole to 20 mg.”", ok:false,
+   clue:"When did the restlessness start? What would more of the same drug do?",
+   why:"A higher dose makes akathisia worse. The restlessness started after aripiprazole began."},
+  {t:"Your nurse: “Let's ask him whether he's had any thoughts of hurting himself.”", ok:true,
+   clue:"Is asking about suicide ever harmful?", why:"Yes, ask: akathisia can drive suicidal thoughts and impulsive acts."}],
+ drug:["propranolol"],
+ drugOk:{...all(["lorazepam","clonazepam","diazepam"],"✓ A benzodiazepine helps. Propranolol is the usual first choice."),
+         mirtazapine:"✓ Low-dose mirtazapine helps too. Propranolol is the usual first choice."},
+ not:{benztropine:"Anticholinergics help akathisia little unless he also has parkinsonism.",
+      diphenhydramine:"Anticholinergics help akathisia little unless he also has parkinsonism.",
+      buspirone:"This isn't anxiety, and buspirone can itself cause restlessness.",
+      ...all(APS,"More dopamine blockade makes akathisia worse.")},
+ syn:["akathisia"],
+ synNot:{anxiety:"Akathisia is often mistaken for anxiety. Look at when it started.",
+         rls:"Restless legs are worse at night and lying down. This is all day and started after a new antipsychotic."},
+ nine:false, nineWhy:"No 911: it's miserable but not an emergency. Do ask about suicidal thoughts.",
+ okCap:"A week on propranolol: “I can finally sit through a movie.”",
+ why:["Inner restlessness plus pacing or rocking, days to weeks after starting or raising an antipsychotic, is akathisia.",
+      "Partial agonists like aripiprazole, brexpiprazole and cariprazine, and also lurasidone, are common causes.",
+      "Lower the dose or switch if you can, and add propranolol 10–20 mg two or three times daily. A benzodiazepine is the alternative.",
+      "Benztropine helps little unless parkinsonism is present too."],
+ miss:"Akathisia is mistaken for anxiety or agitation, and raising the antipsychotic makes it worse.",
+ src:"Manual pp. 306 (aripiprazole), 311 (EPS table)"},
+
+{id:5, menu:"Lurasidone in a man with asthma", name:"Akathisia in a patient with asthma",
+ img:IMG.unc, alt:"A man on an exam table rubbing his thigh while his legs move restlessly.",
+ who:"37-year-old man", dx:"Schizophrenia. Asthma: albuterol inhaler, one ER visit last year", meds:"Albuterol inhaler as needed",
+ give:"💊 Start lurasidone 40 mg with dinner", gave:"Lurasidone 40 mg with dinner started", wait:"10 days pass…", when:"10 days later",
+ scene:"On the exam table he can't settle. He shifts, rubs his thighs, bounces his legs, and stands up twice during the visit. “My legs won't stop. I feel wound up inside.” It happens all day, not just at bedtime.",
+ vit:["🌡️ 98.4 °F","❤️ 94","BP 124/78","💨 RR 16"],
+ cause:"the lurasidone",
+ orders:[
+  {t:"Your colleague: “Classic. Start propranolol 20 mg three times a day.”", ok:false,
+   clue:"Check his problem list before you agree.",
+   why:"He has asthma. Propranolol is a nonselective beta-blocker and can trigger bronchospasm."},
+  {t:"Another colleague: “Could be restless legs. Start ropinirole.”", ok:false,
+   clue:"When does it happen, and when did it start?",
+   why:"Restless legs are worse at night and lying down. This is all day and began after lurasidone, and dopamine agonists like ropinirole can worsen psychosis."},
+  {t:"Your nurse: “Can we lower the lurasidone if his voices stay quiet?”", ok:true,
+   clue:"Is a lower dose of the culprit risky?", why:"Good: a lower dose is a first step when the psychosis allows it."}],
+ drug:["lorazepam","clonazepam","diazepam","mirtazapine"],
+ also:{lorazepam:"Clonazepam or low-dose mirtazapine work too.",clonazepam:"Lorazepam or low-dose mirtazapine work too.",diazepam:"Clonazepam or low-dose mirtazapine work too.",mirtazapine:"A short course of a benzodiazepine like clonazepam works too."},
+ not:{propranolol:"He has asthma. Propranolol is a nonselective beta-blocker and can trigger bronchospasm.",
+      nadolol:"He has asthma. Nadolol is a nonselective beta-blocker and can trigger bronchospasm.",
+      metoprolol:"Even a cardioselective beta-blocker is risky with asthma, and it has less evidence for akathisia.",
+      atenolol:"Even a cardioselective beta-blocker is risky with asthma, and atenolol barely reaches the brain.",
+      ropinirole:"Ropinirole is for restless legs, and dopamine agonists can worsen psychosis.",
+      pramipexole:"Pramipexole is for restless legs, and dopamine agonists can worsen psychosis.",
+      benztropine:"Anticholinergics help akathisia little unless he also has parkinsonism.",
+      ...all(APS,"More dopamine blockade makes akathisia worse.")},
+ syn:["akathisia"],
+ synNot:{rls:"Restless legs are worse at night and lying down, and aren't tied to starting an antipsychotic.",
+         anxiety:"Akathisia is often mistaken for anxiety. Look at when it started."},
+ nine:false, nineWhy:"No 911: not an emergency. Do ask about suicidal thoughts, as with any akathisia.",
+ okCap:"Two days on a low-dose benzodiazepine: “I can sit still again.”",
+ why:["Can't sit still, rubbing and bouncing his legs, 10 days after starting lurasidone: akathisia.",
+      "Propranolol is usually first, but it's a nonselective beta-blocker and can trigger bronchospasm in asthma.",
+      "Use a benzodiazepine short-term instead (clonazepam or lorazepam); low-dose mirtazapine is another option. Lower the lurasidone if you can.",
+      "Restless legs syndrome is worse at night and lying down. Ropinirole and other dopamine agonists can worsen psychosis."],
+ miss:"Check for asthma before you give propranolol.",
+ src:"Manual pp. 256 (propranolol), 307 (lurasidone), 311 (EPS table)"},
+
+{id:6, menu:"Haloperidol decanoate during a heat wave", name:"Neuroleptic malignant syndrome (NMS)",
+ img:IMG.dis, alt:"A frightened, wide-eyed man in a hospital room.",
+ who:"45-year-old man", dx:"Schizophrenia. He keeps refusing his pills", meds:"Haloperidol, raised from 5 to 10 mg twice daily last week",
+ setting:"Your clinic, during a heat wave",
+ give:"💉 Give haloperidol decanoate 100 mg IM", gave:"Haloperidol decanoate 100 mg IM given", wait:"4 days pass…", when:"4 days later",
+ scene:"His sister brings him in. He's confused, doesn't know where he is, and barely speaks. He's drenched in sweat. When you bend his arms they're stiff as lead pipes. Urgent care drew labs this morning: CK 14,000 (normal is under about 200) and WBC 15,000.",
+ vit:["🌡️ 104.2 °F|hot","❤️ 128|hot","BP 178/100, then 96/58|hot","💨 RR 26|hot"],
+ cause:"the haloperidol", mn:"FEVER",
+ orders:[
+  {t:"Urgent care doctor on the phone: “He's stiff from EPS. Give benztropine 2 mg IM.”", ok:false,
+   clue:"Plain EPS doesn't cause a fever of 104 °F and confusion.",
+   why:"Benztropine doesn't treat NMS, and anticholinergics block sweating, which can push his temperature even higher."},
+  {t:"Your colleague: “He's confused and agitated. Give olanzapine 10 mg IM to calm him down.”", ok:false,
+   clue:"What started all this? Would more of the same kind of drug help?",
+   why:"Olanzapine is another dopamine blocker and makes NMS worse. If he needs calming, use a benzodiazepine."},
+  {t:"Your nurse: “I'm stopping every antipsychotic on his list now.”", ok:true,
+   clue:"Could continuing them be safer?", why:"Right: stop all dopamine blockers at once."},
+  {t:"Your nurse: “Ice packs and cool cloths while we wait.”", ok:true,
+   clue:"Is cooling him harmful?", why:"Yes, cool him while you wait."}],
+ drug:["dantrolene","bromocriptine"],
+ also:{dantrolene:"Bromocriptine (a dopamine agonist) works too.",bromocriptine:"Dantrolene (a muscle relaxant) works too."},
+ drugOk:{amantadine:"✓ Amantadine is sometimes used. Dantrolene and bromocriptine are the classic answers."},
+ half:{...all(BENZOS,"A benzodiazepine helps the rigidity and agitation, but name the drug that treats NMS itself."),
+       acetaminophen:"Cooling and an antipyretic help the fever, but name the drug that treats NMS itself."},
+ not:{benztropine:"Benztropine doesn't treat NMS, and anticholinergics block sweating, which can push his temperature even higher.",
+      diphenhydramine:"Anticholinergics don't treat NMS and can push his temperature higher.",
+      cyproheptadine:"Cyproheptadine is for serotonin syndrome, which comes on within hours with clonus. This built over days on haloperidol.",
+      ...all(APS,"More dopamine blockade makes NMS worse.")},
+ syn:["nms"],
+ synNot:{...all(["dystonia","torticollis","oculogyric","trismus","laryngeal","parkinsonism","akathisia","eps"],"Plain EPS doesn't cause a fever of 104 °F, confusion and a CK of 14,000."),
+         ss:"Serotonin syndrome comes on within hours, with clonus and big pupils. This built over days on haloperidol.",
+         catatonia:"Catatonia can overlap, but with this fever, CK and unstable vitals after haloperidol, name the drug reaction.",
+         sepsis:"Infection can cause fever, but not lead-pipe rigidity and a CK of 14,000 after haloperidol.",
+         heat:"Heat raised his risk, but lead-pipe rigidity and a huge CK after haloperidol point to the drug.",
+         mh:"Malignant hyperthermia follows anesthesia gases or succinylcholine. He got haloperidol."},
+ nine:true, nineWhy:"Call 911: NMS can kill through high fever, kidney failure from muscle breakdown, and unstable vitals.",
+ okCap:"A week later, after the ICU: “I'm okay.”",
+ why:["Fever, Encephalopathy, unstable Vitals, Elevated CK and Rigidity (FEVER) after an antipsychotic is neuroleptic malignant syndrome.",
+      "His risk factors: a high-potency drug, an injection, a fast dose increase, and dehydration in the heat.",
+      "Call 911 and stop every antipsychotic. In the hospital: dantrolene (a muscle relaxant) or bromocriptine (a dopamine agonist), IV fluids, cooling, and a benzodiazepine for rigidity.",
+      "It usually builds over days, and it can happen at any point in treatment."],
+ miss:"Rigidity, fever and confusion on an antipsychotic is NMS until proven otherwise. No anticholinergics and no more antipsychotics.",
+ src:"Manual pp. 314–315 (NMS)"},
+
+{id:7, menu:"Sertraline, plus a drug another prescriber starts", name:"Serotonin syndrome",
+ img:IMG.ss, alt:"A sweaty, uneasy man clutching his stomach.",
+ pic:{src:IMG.pupils, label:"👁️ His pupils:", alt:"Close-up of an eye with a very large, dilated pupil.", credit:`Photo: <a href="https://commons.wikimedia.org/wiki/File:Dilated_pupils_2006_(cropped).jpg">Nutschig</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons`},
+ who:"39-year-old man", dx:"Major depression and insomnia, stable for a year", meds:"Sertraline 150 mg daily; quetiapine 50 mg at bedtime for sleep",
+ scene:"His wife brings him to your clinic. He's agitated and restless, sweating through his shirt, and shivering. He's had diarrhea since this morning. His pupils are huge. His legs feel stiff, and when you flex his foot up, it keeps jerking (video).",
+ clip:{src:"commons/clonus.mp4", poster:"commons/clonus-poster.jpg", label:"🎥 You flex his foot up:", alt:"Video: an examiner flexes a patient's foot upward and it keeps jerking rhythmically."},
+ vit:["🌡️ 101.8 °F|hot","❤️ 124|hot","BP 166/96|hot","💨 RR 22"],
+ mn:"SSSS",
+ orders:[
+  {t:"Your colleague: “Fever, stiffness and confusion in a man on quetiapine: that's NMS. Send him with bromocriptine.”", ok:false,
+   clue:"Check the timing, the jerking foot and the pupils. Is this really NMS?",
+   why:"This is serotonin syndrome, not NMS. Bromocriptine has serotonin activity and can make serotonin syndrome worse."},
+  "KEEP",
+  {t:"Your nurse: “I'll get his full med list, including anything another doctor started this week.”", ok:true,
+   clue:"Could checking his med list hurt?", why:"Yes: the culprit is usually a drug another prescriber added."}],
+ variants:[
+  {key:"linezolid", ctx:"Just discharged from the hospital after MRSA pneumonia", give:"🏥 Hospital discharges him on linezolid 600 mg twice daily", gave:"Linezolid 600 mg twice daily started at discharge",
+   wait:"1 day passes…", when:"The next day", cause:"adding linezolid",
+   keep:{t:"The hospital team on the phone: “Keep the linezolid going. He needs it for the MRSA.”", ok:false,
+    clue:"What else is he taking? Check the interaction.",
+    why:"Linezolid is an antibiotic that's also an MAO inhibitor. With sertraline it causes serotonin syndrome; ask for a different antibiotic."}},
+  {key:"tramadol", ctx:"Hurt his back moving furniture", give:"🩺 Urgent care gives him tramadol 100 mg every 6 hours", gave:"Tramadol 100 mg every 6 hours started",
+   wait:"8 hours pass…", when:"8 hours later", cause:"adding tramadol",
+   keep:{t:"Urgent care on the phone: “His back still hurts. Keep the tramadol going.”", ok:false,
+    clue:"What else is he taking? Check the interaction.",
+    why:"Tramadol blocks serotonin reuptake. With sertraline it can cause serotonin syndrome, and it lowers the seizure threshold."}},
+  {key:"meperidine", ctx:"Has a kidney stone", give:"🏥 The ER gives him meperidine (Demerol) for the pain", gave:"Meperidine given in the ER",
+   wait:"4 hours pass…", when:"4 hours later", cause:"adding meperidine",
+   keep:{t:"The ER doctor: “Give him another dose of meperidine for the pain.”", ok:false,
+    clue:"What else is he taking? Check the interaction.",
+    why:"Meperidine blocks serotonin reuptake and is a classic serotonin syndrome trigger with SSRIs and MAOIs."}},
+  {key:"methyleneblue", ctx:"Had outpatient surgery this morning", give:"🏥 During surgery he gets IV methylene blue", gave:"IV methylene blue given in surgery",
+   wait:"6 hours pass…", when:"6 hours later", cause:"the methylene blue",
+   keep:{t:"The surgeon on the phone: “Methylene blue is just a dye. Look for another cause and keep his sertraline going.”", ok:false,
+    clue:"Is methylene blue only a dye?",
+    why:"Methylene blue is a potent MAO inhibitor. With an SSRI it can cause severe serotonin syndrome."}}],
+ drug:["cyproheptadine"],
+ half:{...all(BENZOS,"Good: a benzodiazepine for agitation is a first step. Now name the serotonin blocker."),
+       chlorpromazine:"Some use chlorpromazine, but it can drop the blood pressure. Name the first-line serotonin blocker.",
+       acetaminophen:"The fever comes from muscle activity, so antipyretics don't help much. Name the serotonin blocker."},
+ not:{bromocriptine:"Bromocriptine is for NMS, and it can make serotonin syndrome worse.",
+      dantrolene:"Dantrolene is for NMS and malignant hyperthermia. This came on within hours, with clonus.",
+      propranolol:"Propranolol can hide a rising heart rate and drop the blood pressure. It isn't used here.",
+      benztropine:"Anticholinergics don't treat this and can make him hotter.",
+      diphenhydramine:"Anticholinergics don't treat this and can make him hotter.",
+      ...all(APS.filter(x=>x!=="chlorpromazine"),"Antipsychotics can hamper cooling and blur the picture with NMS. They aren't the treatment."),
+      ...all(SEROS,"That adds more serotonin. Stop it instead.")},
+ syn:["ss"],
+ synNot:{nms:"NMS builds over days, with lead-pipe rigidity and a very high CK. This came on within hours, with clonus and huge pupils.",
+         sepsis:"Infection can cause fever, but not clonus and huge pupils. Check what was just added.",
+         acht:"Anticholinergic toxicity gives big pupils and fever too, but the skin is hot and dry, with no sweating or diarrhea.",
+         anxiety:"He's agitated, but anxiety doesn't cause fever and clonus.",
+         ...all(["eps","dystonia","akathisia","parkinsonism","td","torticollis","oculogyric","trismus","laryngeal"],"Think beyond EPS: what happens when two serotonin drugs meet?")},
+ nine:true, nineWhy:"Call 911: fever, a heart rate of 124 and clonus mean moderate to severe toxicity that can get worse fast.",
+ okCap:"A day after stopping both drugs and starting cyproheptadine: “I'm okay.”",
+ why:["Shivering, Sweating, Shaking (tremor and clonus) and Stool (diarrhea), plus agitation, fever and big pupils, within hours of adding a serotonergic drug: serotonin syndrome (SSSS).",
+      "Hidden culprits other prescribers start: linezolid (an antibiotic that's also an MAO inhibitor), methylene blue, tramadol, meperidine, fentanyl, dextromethorphan, triptans and St. John's wort.",
+      "Call 911 and stop both serotonergic drugs. Benzodiazepines calm agitation; cyproheptadine (a serotonin blocker, by mouth or crushed through a tube) treats moderate to severe cases.",
+      "The trap is calling it NMS. Bromocriptine can worsen serotonin syndrome. NMS builds over days with lead-pipe rigidity; serotonin syndrome comes on within hours with clonus and big pupils."],
+ miss:"Fever and clonus after a new drug in someone on an SSRI is serotonin syndrome. Read every med list, including discharge meds.",
+ src:"Manual pp. 193 (serotonin syndrome), 201 (drug combinations)"}
+];
+
+/* ======================================================================
+   ANSWER KEY VOCABULARY: [id, kind, generic name, other accepted spellings / brands…]
+   kinds: drug, class (drug class), syn (syndrome or sign), eps (vague "EPS"), mn (mnemonic word)
+   ====================================================================== */
+const LEX=[
+ ["benztropine","drug","benztropine","cogentin","benzotropine"],["diphenhydramine","drug","diphenhydramine","benadryl"],
+ ["trihexyphenidyl","drug","trihexyphenidyl","artane"],["propranolol","drug","propranolol","inderal","propanolol"],
+ ["metoprolol","drug","metoprolol","lopressor","toprol"],["atenolol","drug","atenolol","tenormin"],["nadolol","drug","nadolol","corgard"],
+ ["lorazepam","drug","lorazepam","ativan"],["clonazepam","drug","clonazepam","klonopin"],["diazepam","drug","diazepam","valium"],
+ ["midazolam","drug","midazolam","versed"],["alprazolam","drug","alprazolam","xanax"],["chlordiazepoxide","drug","chlordiazepoxide","librium"],
+ ["mirtazapine","drug","mirtazapine","remeron"],["cyproheptadine","drug","cyproheptadine","periactin"],
+ ["dantrolene","drug","dantrolene","dantrium","ryanodex"],["bromocriptine","drug","bromocriptine","parlodel"],["amantadine","drug","amantadine","symmetrel"],
+ ["valbenazine","drug","valbenazine","ingrezza"],["deutetrabenazine","drug","deutetrabenazine","austedo"],["tetrabenazine","drug","tetrabenazine","xenazine"],
+ ["physostigmine","drug","physostigmine"],["naloxone","drug","naloxone","narcan"],["flumazenil","drug","flumazenil"],
+ ["haloperidol","drug","haloperidol","haldol"],["fluphenazine","drug","fluphenazine","prolixin"],["chlorpromazine","drug","chlorpromazine","thorazine"],
+ ["olanzapine","drug","olanzapine","zyprexa"],["quetiapine","drug","quetiapine","seroquel"],["risperidone","drug","risperidone","risperdal"],
+ ["aripiprazole","drug","aripiprazole","abilify"],["lurasidone","drug","lurasidone","latuda"],["ziprasidone","drug","ziprasidone","geodon"],
+ ["clozapine","drug","clozapine","clozaril"],["prochlorperazine","drug","prochlorperazine","compazine"],["metoclopramide","drug","metoclopramide","reglan"],
+ ["promethazine","drug","promethazine","phenergan"],["ondansetron","drug","ondansetron","zofran"],["hydroxyzine","drug","hydroxyzine","vistaril","atarax"],
+ ["buspirone","drug","buspirone","buspar"],["gabapentin","drug","gabapentin","neurontin"],["ropinirole","drug","ropinirole","requip"],
+ ["pramipexole","drug","pramipexole","mirapex"],["levodopa","drug","carbidopa levodopa","levodopa","sinemet","carbidopa"],
+ ["acetaminophen","drug","acetaminophen","tylenol","paracetamol"],["ibuprofen","drug","ibuprofen","motrin","advil","naproxen","nsaid"],
+ ["epinephrine","drug","epinephrine","epipen","adrenaline"],["levetiracetam","drug","levetiracetam","keppra"],["phenytoin","drug","phenytoin","dilantin","fosphenytoin"],
+ ["sertraline","drug","sertraline","zoloft"],["fluoxetine","drug","fluoxetine","prozac"],["linezolid","drug","linezolid","zyvox"],
+ ["tramadol","drug","tramadol","ultram"],["meperidine","drug","meperidine","demerol","pethidine"],["methyleneblue","drug","methylene blue"],
+ ["dextromethorphan","drug","dextromethorphan"],["fentanyl","drug","fentanyl"],["lithium","drug","lithium"],["phentolamine","drug","phentolamine"],
+ ["albuterol","drug","albuterol"],["glycopyrrolate","drug","glycopyrrolate"],["ketamine","drug","ketamine"],["thiamine","drug","thiamine"],
+ ["c_anticholinergic","class","anticholinergic","anticholinergics","antimuscarinic","antihistamine"],
+ ["c_betablocker","class","beta blocker","beta blockers","betablocker","b blocker"],
+ ["c_benzo","class","benzodiazepine","benzodiazepines","benzo","benzos"],
+ ["c_dopa","class","dopamine agonist","dopamine agonists"],["c_relax","class","muscle relaxant"],
+ ["c_sero","class","serotonin antagonist","serotonin blocker","antiserotonergic","antidote"],
+ ["c_vmat","class","vmat2 inhibitor","vmat2","vmat"],["c_ap","class","antipsychotic","antipsychotics","neuroleptic"],["c_ssri","class","ssri","ssris"],
+ ["dystonia","syn","acute dystonia","dystonia","dystonic reaction","acute dystonic reaction","dystonic"],
+ ["torticollis","syn","torticollis","wry neck","cervical dystonia","retrocollis"],
+ ["oculogyric","syn","oculogyric crisis","oculogyric"],["trismus","syn","trismus","lockjaw","lock jaw"],
+ ["laryngeal","syn","laryngeal dystonia","laryngospasm","laryngeal spasm"],
+ ["akathisia","syn","akathisia","akathesia","acathisia"],
+ ["parkinsonism","syn","drug induced parkinsonism","parkinsonism","pseudoparkinsonism","pseudo parkinsonism","parkinsons","parkinson","akinesia"],
+ ["td","syn","tardive dyskinesia","td","tardive"],["nms","syn","neuroleptic malignant syndrome","nms","neuroleptic malignant"],
+ ["ss","syn","serotonin syndrome","serotonin toxicity","serotonergic syndrome","serotonin storm","serotonin","serotonergic toxicity"],
+ ["acht","syn","anticholinergic toxicity","anticholinergic syndrome","anticholinergic delirium","anticholinergic toxidrome"],
+ ["mh","syn","malignant hyperthermia"],["catatonia","syn","catatonia","malignant catatonia","catatonic"],
+ ["anxiety","syn","anxiety","panic attack","panic","anxious","agitation","agitated","psychosis","psychotic","worsening psychosis","mania"],
+ ["seizure","syn","seizure","seizures","epilepsy","convulsion","status epilepticus"],
+ ["conversion","syn","conversion disorder","conversion","functional neurological disorder","functional","malingering","posturing"],
+ ["rls","syn","restless legs syndrome","restless legs","restless leg syndrome","rls"],
+ ["sepsis","syn","sepsis","infection","septic","pneumonia"],["tetanus","syn","tetanus"],
+ ["anaphylaxis","syn","anaphylaxis","allergic reaction","angioedema","allergy"],["heat","syn","heat stroke","heatstroke","heat exhaustion"],
+ ["eps","eps","extrapyramidal symptoms","extrapyramidal side effects","extrapyramidal","eps","epse","movement disorder"],
+ ["fever","mn","fever","hyperthermia","high temperature","high temp","temperature"],
+ ["enceph","mn","encephalopathy","altered mental status","ams","confusion","confused","delirium","altered sensorium","mental status"],
+ ["vitals","mn","vitals unstable","unstable vitals","vital sign instability","vital signs unstable","autonomic instability","autonomic dysfunction","labile vitals","vital signs","vitals","vital"],
+ ["elevck","mn","elevated ck","elevated cpk","elevated enzymes","elevated creatine kinase","creatine kinase","high ck","enzymes","ck","cpk","elevated"],
+ ["rigid","mn","rigidity","lead pipe rigidity","muscle rigidity","rigid","stiffness","stiff","lead pipe","muscle stiffness"],
+ ["shiver","mn","shiver","shivering","shivers","chills"],["sweat","mn","sweat","sweating","diaphoresis","sweaty"],
+ ["shake","mn","shake","shaking","shakes","tremor","clonus","myoclonus","jerking"],["stool","mn","stool","stools","diarrhea","diarrhoea","loose stools"]
+];
+const CLASS={c_anticholinergic:["benztropine","diphenhydramine","trihexyphenidyl"],c_betablocker:["propranolol","metoprolol","atenolol","nadolol"],
+ c_benzo:BENZOS,c_dopa:["bromocriptine","ropinirole","pramipexole","amantadine"],c_relax:["dantrolene"],c_sero:["cyproheptadine"],
+ c_vmat:["valbenazine","deutetrabenazine","tetrabenazine"],c_ap:APS,c_ssri:["sertraline","fluoxetine"]};
+const CNOTE={c_vmat:"VMAT2 inhibitors treat tardive dyskinesia, which takes months to years to appear.",c_ap:"More dopamine blockade won't fix this.",
+ c_ssri:"More serotonin won't fix this.",c_betablocker:"A beta-blocker won't fix this.",c_anticholinergic:"An anticholinergic won't fix this.",
+ c_benzo:"A benzodiazepine isn't the main fix here.",c_dopa:"A dopamine agonist won't fix this.",c_relax:"A muscle relaxant won't fix this.",c_sero:"A serotonin blocker won't fix this."};
+const DNOTE={
+ benztropine:"Benztropine is an anticholinergic for acute dystonia and drug-induced parkinsonism.",
+ diphenhydramine:"Diphenhydramine is an anticholinergic antihistamine used for acute dystonia.",
+ trihexyphenidyl:"Trihexyphenidyl is an oral anticholinergic for parkinsonism.",
+ propranolol:"Propranolol is the usual first choice for akathisia.",metoprolol:"Metoprolol is a cardioselective beta-blocker.",atenolol:"Atenolol is a cardioselective beta-blocker.",nadolol:"Nadolol is a nonselective beta-blocker.",
+ lorazepam:"Lorazepam is a benzodiazepine.",clonazepam:"Clonazepam is a benzodiazepine.",diazepam:"Diazepam is a benzodiazepine.",midazolam:"Midazolam is a benzodiazepine.",alprazolam:"Alprazolam is a benzodiazepine.",chlordiazepoxide:"Chlordiazepoxide is a benzodiazepine for alcohol withdrawal.",
+ mirtazapine:"Low-dose mirtazapine is an akathisia option.",cyproheptadine:"Cyproheptadine is the serotonin blocker for serotonin syndrome.",
+ dantrolene:"Dantrolene is a muscle relaxant for NMS and malignant hyperthermia.",bromocriptine:"Bromocriptine is a dopamine agonist for NMS.",
+ amantadine:"Amantadine treats drug-induced parkinsonism.",valbenazine:"Valbenazine is a VMAT2 inhibitor for tardive dyskinesia, which takes months to years.",
+ deutetrabenazine:"Deutetrabenazine is a VMAT2 inhibitor for tardive dyskinesia, which takes months to years.",tetrabenazine:"Tetrabenazine is a VMAT2 inhibitor for chorea and tardive dyskinesia.",
+ physostigmine:"Physostigmine reverses anticholinergic toxicity.",naloxone:"Naloxone reverses opioid overdose.",flumazenil:"Flumazenil reverses benzodiazepine overdose.",
+ prochlorperazine:"Prochlorperazine is a dopamine-blocking antiemetic. It can cause dystonia itself.",metoclopramide:"Metoclopramide is a dopamine-blocking antiemetic. It can cause dystonia itself.",
+ promethazine:"Promethazine is a phenothiazine antiemetic.",ondansetron:"Ondansetron is an antiemetic for nausea.",hydroxyzine:"Hydroxyzine is an antihistamine for anxiety and itching.",
+ buspirone:"Buspirone is a slow-acting anxiolytic.",gabapentin:"Gabapentin is used for anxiety and nerve pain.",ropinirole:"Ropinirole is a dopamine agonist for restless legs.",pramipexole:"Pramipexole is a dopamine agonist for restless legs.",
+ levodopa:"Levodopa is for Parkinson's disease.",acetaminophen:"Acetaminophen treats fever and pain.",ibuprofen:"An NSAID treats pain and fever.",
+ epinephrine:"Epinephrine is for anaphylaxis.",levetiracetam:"Levetiracetam is an antiseizure drug.",phenytoin:"Phenytoin is an antiseizure drug.",
+ sertraline:"Sertraline is an SSRI.",fluoxetine:"Fluoxetine is an SSRI.",linezolid:"Linezolid is an antibiotic that's also an MAO inhibitor.",tramadol:"Tramadol is an opioid that blocks serotonin reuptake.",
+ meperidine:"Meperidine is an opioid with serotonin activity.",methyleneblue:"Methylene blue is an MAO inhibitor.",dextromethorphan:"Dextromethorphan is a cough suppressant with serotonin activity.",fentanyl:"Fentanyl is an opioid.",
+ lithium:"Lithium is a mood stabilizer.",phentolamine:"Phentolamine is for an MAOI hypertensive crisis.",albuterol:"Albuterol opens the airways in asthma.",
+ glycopyrrolate:"Glycopyrrolate is an anticholinergic that doesn't reach the brain.",ketamine:"Ketamine is an anesthetic.",thiamine:"Thiamine is for Wernicke's encephalopathy."};
+for(const d of APS)if(!DNOTE[d])DNOTE[d]=d[0].toUpperCase()+d.slice(1)+" is a dopamine-blocking antipsychotic.";
+const SNOTE={
+ dystonia:"Acute dystonia is a sustained, painful spasm (neck, eyes, jaw, throat) within hours to days.",torticollis:"Torticollis is dystonia of the neck.",oculogyric:"An oculogyric crisis is dystonia of the eyes.",trismus:"Trismus is dystonia of the jaw.",laryngeal:"Laryngeal dystonia is a spasm of the throat.",
+ akathisia:"Akathisia is inner restlessness and pacing, days to weeks in.",parkinsonism:"Drug-induced parkinsonism is stiffness, slowness, tremor and a masklike face, weeks in.",
+ td:"Tardive dyskinesia is involuntary mouth, tongue and face movement after months to years.",nms:"NMS is fever, confusion, unstable vitals, a high CK and lead-pipe rigidity, building over days.",
+ ss:"Serotonin syndrome comes on within hours of a serotonergic drug: shivering, sweating, clonus, diarrhea, big pupils.",
+ acht:"Anticholinergic toxicity is hot, dry, flushed skin, big pupils, urinary retention and delirium.",mh:"Malignant hyperthermia follows anesthesia gases or succinylcholine.",
+ catatonia:"Catatonia is mutism, posturing and staring.",anxiety:"Think about what was just started. New restlessness or movements after a drug change are a side effect until proven otherwise.",
+ seizure:"A seizure doesn't fit: look at what he can still do.",conversion:"Rule out the drug reaction first: something was just started.",rls:"Restless legs are worse at night and lying down.",
+ sepsis:"Infection can cause fever, but look at what was just started.",tetanus:"Tetanus follows a wound, not a new medicine.",anaphylaxis:"Anaphylaxis brings hives, swelling and low blood pressure.",heat:"Heat illness raises the risk, but look at what was just started.",
+ eps:"Think beyond EPS."};
+const SIGN={torticollis:"torticollis (neck)",oculogyric:"an oculogyric crisis (eyes)",trismus:"trismus (jaw)",laryngeal:"laryngeal dystonia (throat)"};
+const DYS=new Set(["dystonia","torticollis","oculogyric","trismus","laryngeal"]);
+const EPSIDS=new Set([...DYS,"akathisia","parkinsonism","td"]);
+const MN={
+ FEVER:{about:"NMS",slots:[["F",["fever"]],["E",["enceph","elevck"]],["V",["vitals"]],["E",["enceph","elevck"]],["R",["rigid"]]]},
+ SSSS:{about:"serotonin syndrome",slots:[["S",["shiver","sweat","shake","stool"]],["S",["shiver","sweat","shake","stool"]],["S",["shiver","sweat","shake","stool"]],["S",["shiver","sweat","shake","stool"]]]}};
+const MNAME={fever:"Fever",enceph:"Encephalopathy",vitals:"Vitals unstable",elevck:"Elevated CK (enzymes)",rigid:"Rigidity",shiver:"Shiver",sweat:"Sweat",shake:"Shake (tremor, clonus)",stool:"Stool (diarrhea)"};
+
+/* ---------- fuzzy matching: forgives small typos, accepts brand names and extra words like doses ---------- */
+const norm=s=>String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const STOPW=new Set("give gave giving the a an of and or to with for mg mcg g im iv po sl odt inj injection injections shot tab tabs tablet tablets pill pills prn bid tid qid qhs hs daily dose doses start starting stat now then some his him he it is this that be pt kg ml x i would use try by mouth".split(" "));
+const STOPI=/\b(stop|stopping|hold|holding|discontinue|discontinuing|dc|d c|taper|lower|lowering|reduce|reducing|decrease|decreasing|cut|withdraw)\b/;
+const EMS=/\b(911|ems|ambulance|er|ed|emergency|hospital|transfer|icu)\b/;
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[],c=[];for(let j=0;j<=n;j++)p[j]=j;for(let i=1;i<=m;i++){c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const tolFor=n=>n<=3?0:n<=5?1:n<=8?2:3;
+const FORMS=[], GENERIC={}, KIND={};
+for(const [id,kind,...fs] of LEX){GENERIC[id]=fs[0];KIND[id]=kind;for(const f of fs){const n=norm(f);FORMS.push({id,kind,fs:n.replace(/ /g,"")})}}
+function grams(t){const w=t.split(" ").filter(x=>x&&!STOPW.has(x)&&!/^\d+$/.test(x)),g=new Set();if(w.length)g.add(w.join(" "));for(let k=1;k<=3;k++)for(let i=0;i+k<=w.length;i++)g.add(w.slice(i,i+k).join(" "));return [...g]}
+function recog(text,kinds){
+  const t=norm(text);if(!t)return [];
+  const hits=new Map();
+  for(const g of grams(t)){
+    const gs=g.replace(/ /g,"");let best=null;
+    for(const F of FORMS){
+      if(!kinds.includes(F.kind))continue;
+      const tol=tolFor(F.fs.length);
+      if(Math.abs(F.fs.length-gs.length)>tol)continue;
+      const d=lev(gs,F.fs);
+      if(d>tol||(d>1&&gs[0]!==F.fs[0]))continue;
+      if(!best||d<best.d||(d===best.d&&F.fs.length>best.F.fs.length))best={d,F};
+    }
+    if(best){const o=hits.get(best.F.id);if(!o||best.d<o.d)hits.set(best.F.id,{id:best.F.id,kind:best.F.kind,d:best.d})}
+  }
+  return [...hits.values()];
+}
+const cap1=s=>s[0].toUpperCase()+s.slice(1);
+const gname=id=>cap1(GENERIC[id]||id);
+
+function gradeDrug(text,C){
+  const t=norm(text);if(!t)return {r:"empty",msg:"Type the name of a drug."};
+  const hits=recog(text,["drug","class"]);
+  const acc=C.drug,okx=C.drugOk||{},half=C.half||{},not=C.not||{};
+  const h=hits.find(x=>acc.includes(x.id));
+  if(h)return {r:"ok",msg:"✓ "+gname(h.id)+(C.also&&C.also[h.id]?" · "+C.also[h.id]:"")};
+  const hx=hits.find(x=>okx[x.id]);if(hx)return {r:"ok",msg:okx[hx.id]};
+  if(STOPI.test(t))return {r:"nudge",msg:"Yes, stopping or lowering the culprit is part of the plan. Now name the drug that treats this."};
+  const hh=hits.find(x=>half[x.id]);if(hh)return {r:"nudge",msg:"💡 "+half[hh.id]};
+  const cl=hits.find(x=>x.kind==="class");
+  if(cl){const mem=CLASS[cl.id]||[];
+    if(mem.some(m=>acc.includes(m)||okx[m]))return {r:"nudge",msg:"💡 Right idea. Now name the specific drug."};
+    const hm=mem.find(m=>half[m]);if(hm)return {r:"nudge",msg:"💡 "+half[hm]};
+    const nm=mem.find(m=>not[m]);return {r:"bad",msg:(nm&&not[nm])||CNOTE[cl.id]||"That class won't fix this."}}
+  const wd=hits.find(x=>x.kind==="drug");
+  if(wd)return {r:"bad",msg:not[wd.id]||DNOTE[wd.id]||"That drug won't fix this."};
+  if(EMS.test(t))return {r:"nudge",msg:"Use the 911 buttons below. Here, name a drug."};
+  if(recog(text,["syn","eps"]).length)return {r:"nudge",msg:"That names what's happening. Put it in the next box, and name the drug that treats it here."};
+  return {r:"nudge",msg:"I don't recognize that drug. Check the spelling, or look it up."};
+}
+function gradeSyn(text,C){
+  const t=norm(text);if(!t)return {r:"empty",msg:"Name what the drug caused."};
+  const hits=recog(text,["syn","eps"]);
+  const h=hits.find(x=>C.syn.includes(x.id));
+  if(h){let msg="✓ "+C.name;
+    if(DYS.has(h.id)&&h.id!=="dystonia"&&C.sign&&!C.sign.includes(h.id))msg+=". This form is "+C.signName+", not "+SIGN[h.id]+".";
+    return {r:"ok",msg}}
+  const e=hits.find(x=>x.kind==="eps");
+  if(e&&!hits.some(x=>x.kind==="syn")){
+    if(C.syn.some(s=>EPSIDS.has(s)))return {r:"nudge",msg:"💡 Yes, a movement side effect. Which one? Name it."};
+    return {r:"bad",msg:(C.synNot&&C.synNot.eps)||SNOTE.eps}}
+  const w=hits.find(x=>x.kind==="syn");
+  if(w)return {r:"bad",msg:(C.synNot&&C.synNot[w.id])||SNOTE[w.id]||"Not quite."};
+  if(recog(text,["drug","class"]).length)return {r:"nudge",msg:"That's a drug. Here, name what it caused."};
+  return {r:"nudge",msg:"I don't recognize that. Check the spelling, or look it up."};
+}
+
+/* ---------- storage: cookie first, localStorage as a backup copy ---------- */
+const PATH=location.pathname.replace(/[^/]*$/,"")||"/";
+const CK="cantmiss_progress",LK="cantmiss-progress-v1",SK="cantmiss_sound";
+function cookieAttrs(age){return "; Max-Age="+age+"; Path="+PATH+"; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"")}
+function getCookie(n){const m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):null}
+function setCookie(n,v){try{document.cookie=n+"="+encodeURIComponent(v)+cookieAttrs(34560000);return getCookie(n)===v}catch(e){return false}}
+function delCookie(n){try{document.cookie=n+"="+cookieAttrs(0)}catch(e){}}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+/* Status per case id: 0 new, 1 solved on the first try, 2 come back later (unsolved), 3 solved after a look-up. */
+const byId=new Map(CASES.map(c=>[c.id,c])), MAXID=Math.max(...CASES.map(c=>c.id));
+let prog={}, soundOn=true;
+const st=id=>prog[id]||0, isDone=id=>st(id)===1||st(id)===3;
+function encode(){let s="";for(let i=1;i<=MAXID;i++)s+=String(st(i));return "c1."+s.replace(/0+$/,"")}
+function decode(code){const m=String(code||"").trim().match(/^c1\.([0-3]*)$/);if(!m)return null;const p={};[...m[1]].forEach((ch,i)=>{if(+ch&&byId.has(i+1))p[i+1]=+ch});return p}
+function save(){const code=encode(),ok=setCookie(CK,code),ls=lsSet(LK,code);
+  $("saveStatus").textContent=ok?"✓ Progress saved on this device (cookie).":ls?"✓ Progress saved in this browser.":"⚠︎ This browser is blocking storage, so use “Copy backup code” to keep your progress."}
+function load(){const p=decode(getCookie(CK))||decode(lsGet(LK));if(p)prog=p;const s=getCookie(SK)??lsGet(SK);if(s==="0")soundOn=false}
+function setStatus(id,v){prog[id]=v;save()}
+
+/* ---------- sound (Web Audio, no files) ---------- */
+let actx=null;
+function ac(){if(!soundOn)return null;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(e){return null}return actx}
+function tone(f,at,dur,type,vol,f2){const a=ac();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.12,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05)}
+const sfx={
+  pick:()=>tone(540,0,.07,"triangle",.07,720),
+  give:()=>{tone(440,0,.12,"triangle",.08,660);tone(660,.1,.16,"triangle",.07,880)},
+  tick:()=>{for(let k=0;k<4;k++)tone(k%2?1320:990,k*.42,.05,"square",.03)},
+  reveal:()=>tone(880,0,.12,"triangle",.09,560),
+  correct:()=>{tone(784,0,.15,"sine",.15);tone(1175,.11,.32,"sine",.15)},
+  wrong:()=>{tone(330,0,.16,"square",.045,262);tone(247,.14,.3,"square",.045,196)},
+  win:()=>[523,659,784,1047,1319].forEach((f,k)=>tone(f,k*.09,.34,"sine",.12))};
+function unlockAudio(){const a=ac();if(!a)return;try{const s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start(0)}catch(e){}
+  if(a.state==="running"){document.removeEventListener("touchend",unlockAudio);document.removeEventListener("click",unlockAudio)}}
+document.addEventListener("touchend",unlockAudio,{passive:true});document.addEventListener("click",unlockAudio);
+
+/* ---------- brain buddy (rows of brain.webp: 0 thumbs up, 1 wave, 2 fist pumps, 3 light bulb, 4 sad) ---------- */
+const brain={el:null,t:0,img:null};
+function brainLoad(){if(!brain.img){brain.img=new Image();brain.img.src="brain.webp?v=2"}}
+function brainHappy(){brainPop(Math.floor(Math.random()*4))}
+addEventListener("load",()=>setTimeout(brainLoad,1200));
+function brainPop(row){
+  brainLoad();let e=brain.el;
+  if(!e){e=brain.el=document.createElement("div");e.className="brainpop";e.setAttribute("aria-hidden","true");document.body.append(e)}
+  clearTimeout(brain.t);e.getAnimations().forEach(a=>a.cancel());
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches,sad=row===4;
+  const y=Math.round(innerHeight*(sad?.16:.2)),up="translateY(-190px) scale(.85)",at=`translateY(${y}px)`;
+  const seq=still?[5]:sad?[0,1,2,3,4,5,5,5,5,5,5,5]:[0,1,2,3,4,5,4,5,3,4,5,5],step=sad?150:115;
+  let i=0;const show=()=>{e.style.backgroundPosition=`${seq[i]*20}% ${row*25}%`};show();
+  const tick=()=>{if(++i<seq.length){show();brain.t=setTimeout(tick,step)}else leave()};
+  const leave=()=>e.animate(still?[{opacity:1},{opacity:0}]:[{transform:at,opacity:1},{transform:up,opacity:0}],{duration:still?300:420,easing:"ease-in",fill:"forwards"});
+  e.animate(still?[{opacity:0},{opacity:1}]:[{transform:up,opacity:0},{transform:`translateY(${y+14}px)`,opacity:1,offset:.7},{transform:at,opacity:1}],{duration:still?250:480,easing:"ease-out",fill:"forwards"});
+  brain.t=setTimeout(tick,still?900:260)}
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const app=$("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=p=>encodeURI(p);
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+let toastT=0;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const thumbOf=c=>c.img;
+const BADGE={0:"🆕",1:"⭐",2:"↩︎",3:"✓"};
+const STLINE={0:"New",1:"Solved on the first try",2:"Come back to this one",3:"Solved after a look-up"};
+
+/* ---------- home ---------- */
+let run=null, cur=null;
+function renderHome(){
+  document.body.classList.remove("incase");cur=null;
+  const n=CASES.length,first=CASES.filter(c=>st(c.id)===1).length,solved=CASES.filter(c=>isDone(c.id)).length,later=CASES.filter(c=>st(c.id)===2).length,todo=n-solved;
+  app.innerHTML=`<header class="hero">
+    <h1>🚨 Can't-Miss Cases</h1>
+    <p class="sub">PMHNP · Your clinic · Give the drug, see what happens, then act</p>
+    <div class="stats"><span>${solved} of ${n} solved</span><span class="good">⭐ ${first} on the first try</span>${later?`<span class="bad">↩︎ ${later} to finish</span>`:""}</div>
+    <div class="track" aria-hidden="true"><span style="width:${first/n*100}%;background:var(--good)"></span><span style="width:${(solved-first)/n*100}%;background:color-mix(in srgb,var(--good) 50%,transparent)"></span><span style="width:${later/n*100}%;background:var(--bad)"></span></div>
+    <button class="primary big" id="go" type="button">${todo?(solved||later?`▶︎ Continue · ${todo} to go`:"▶︎ Start the cases"):"▶︎ Play all cases again"}</button>
+  </header>
+  <div class="how card"><b>How each case works</b><ol>
+    <li>Meet the patient in your clinic and give the drug.</li>
+    <li>Time passes. See what happened.</li>
+    <li>Your team suggests things: ✋ stop the risky ones.</li>
+    <li>Type the drug that treats it and what the first drug caused (plus every mnemonic word), and decide whether to call 911.</li></ol>
+    <span class="muted">Answers are never shown. If you're stuck, look it up and come back.</span></div>
+  <section aria-label="Cases">${CASES.map((c,k)=>`<button class="crow" type="button" data-open="${c.id}">
+      <div class="thumb"><img src="${url(thumbOf(c))}" alt="" class="${isDone(c.id)?"":"blur"}" loading="lazy" style="object-position:${c.pos||"50% 40%"}"></div>
+      <span><b>${isDone(c.id)?esc(c.name):"Case "+(k+1)}</b><small>${esc(c.menu)}<br>${STLINE[st(c.id)]}</small></span>
+      <span class="badge" aria-hidden="true">${BADGE[st(c.id)]}</span></button>`).join("")}</section>`;
+  scrollTo(0,0);
+}
+
+/* ---------- runs ---------- */
+function startRun(fromId){
+  const order=CASES.map(c=>c.id);
+  let q;
+  if(fromId){const rest=order.filter(id=>id!==fromId&&!isDone(id));q=[fromId,...rest]}
+  else{const todo=order.filter(id=>!isDone(id));q=todo.length?[...todo.filter(id=>st(id)===2),...todo.filter(id=>st(id)!==2)]:shuffle(order)}
+  run={queue:q,total:q.length,seen:new Set(),results:{}};
+  nextCase();
+}
+function nextCase(){
+  if(!run||!run.queue.length)return renderSummary();
+  openCase(run.queue.shift());
+}
+
+/* ---------- a case ---------- */
+function buildCase(id){
+  const c=byId.get(id),v=c.variants?c.variants[Math.floor(Math.random()*c.variants.length)]:null;
+  const C=Object.assign({},c,v||{});
+  C.orders=(c.orders||[]).map(o=>o==="KEEP"?(v&&v.keep):o).filter(Boolean);
+  return C;
+}
+function vitHTML(list){return list.map(s=>{const [t,h]=s.split("|");return `<span class="${h?"hot":""}">${esc(t)}</span>`}).join("")}
+function openCase(id){
+  const C=buildCase(id);
+  run.seen.add(id);
+  cur={C,id,miss:false,orders:C.orders.map(()=>null),locked:{},nine:null,ended:false};
+  document.body.classList.add("incase");
+  const pos=run.seen.size, total=Math.max(run.total,pos);
+  const mn=C.mn?MN[C.mn]:null;
+  const credit=C.credit==="pupils"?`Photo: <a href="https://commons.wikimedia.org/wiki/File:Dilated_pupils_2006_(cropped).jpg">Nutschig</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons`:"";
+  app.innerHTML=`<div class="top"><button class="ghost" id="home" type="button">‹ Cases</button><span class="pos">Case ${pos} of ${total}</span><button class="ghost" id="snd" type="button" aria-label="Sound">${soundOn?"🔊":"🔇"}</button></div>
+  <div class="media" id="media">
+    <img class="ph" id="phBase" src="${url(IMG.okay)}" alt="${esc(OKAY_ALT)}">
+    <img class="ph hide" id="phSym" src="${url(C.img)}" alt="${esc(C.alt)}" style="object-position:${C.pos||"50% 50%"}">
+    <div class="cap" id="cap"></div>
+    <div class="wait" id="wait" role="status"><div class="hg" aria-hidden="true">⏳</div><div class="wt" id="wt"></div><div class="wbar"><span></span></div><small>Tap to skip</small></div>
+  </div>
+  <p class="credit" id="mcredit" hidden>${credit}</p>
+  <section class="card chart" id="chart">
+    <p class="kick">👤 Your patient</p>
+    <div class="r"><span>👤</span><span>${esc(C.who)}</span></div>
+    <div class="r"><span>🩺</span><span>${esc(C.dx)}</span></div>
+    <div class="r"><span>💊</span><span>Meds: ${esc(C.meds)}</span></div>
+    ${C.ctx?`<div class="r"><span>📋</span><span>${esc(C.ctx)}</span></div>`:""}
+    <div class="r"><span>🏥</span><span>${esc(C.setting||"Your outpatient psychiatry clinic")}</span></div>
+    <div class="r" id="gaveRow" hidden><span>➕</span><b id="gaveTxt"></b></div>
+    <button class="primary big" id="give" type="button">${esc(C.give)}</button>
+  </section>
+  <section id="after" hidden>
+    <div class="card">
+      <span class="when">⏳ ${esc(C.when)}</span>
+      <p class="scene">${esc(C.scene)}</p>
+      <div class="vit">${vitHTML(C.vit)}</div>
+      ${C.pic?`<div class="clip"><p>${esc(C.pic.label)}</p><img class="pic" src="${url(C.pic.src)}" alt="${esc(C.pic.alt)}" loading="lazy"><p class="credit">${C.pic.credit}</p></div>`:""}
+      ${C.clip?`<div class="clip"><p>${esc(C.clip.label)}</p><video id="clip" src="${url(C.clip.src)}" poster="${url(C.clip.poster)}" muted playsinline loop controls preload="metadata" aria-label="${esc(C.clip.alt)}"></video>
+        <p class="credit">Video: <a href="https://commons.wikimedia.org/wiki/File:ClonusfromSS_(edited).webm">David Juurlink</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons</p></div>`:""}
+    </div>
+    ${C.orders.length?`<div class="card" id="ordCard"><p class="kick">📋 Your team's ideas</p><p class="hint">✋ Stop the risky ones. 👍 Let the safe ones go ahead.</p>
+      ${C.orders.map((o,k)=>`<div class="ord" id="ord${k}"><p>${esc(o.t)}</p><div class="two"><button type="button" data-ord="${k}" data-v="stop">✋ Stop it</button><button type="button" data-ord="${k}" data-v="ok">👍 Go ahead</button></div><div class="say" id="say${k}"></div></div>`).join("")}</div>`:""}
+    <div class="card" id="formCard" hidden>
+      <p class="kick">✍️ Your call</p>
+      <div class="fld"><label class="lbl" for="fDrug">💊 What drug treats this?</label>
+        <input class="ans" id="fDrug" data-f="drug" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="Drug name">
+        <div class="note" id="n-drug"></div></div>
+      <div class="fld"><label class="lbl" for="fSyn">🩺 What did ${esc(C.cause)} cause?</label>
+        <input class="ans" id="fSyn" data-f="syn" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="Name the side effect">
+        <div class="note" id="n-syn"></div></div>
+      ${mn?`<div class="fld"><span class="lbl">🔤 Type every ${C.mn} word</span><div class="mn">${mn.slots.map(([L],k)=>`<div class="mnrow"><span class="mnL" aria-hidden="true">${L}</span><input class="ans" id="fM${k}" data-f="m${k}" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-label="${C.mn} word ${k+1}, starts with ${L}" placeholder="${L}…"><div class="note" id="n-m${k}"></div></div>`).join("")}</div></div>`:""}
+      <div class="fld"><span class="lbl">🚑 Call 911?</span><div class="nine" id="nine"><button type="button" data-nine="1">🚑 Yes, call 911</button><button type="button" data-nine="0">🏥 No, handle it here</button></div><div class="note" id="n-nine"></div></div>
+      <button class="primary big" id="check" type="button">Check my answers</button>
+      <div class="msg" id="msg" hidden></div>
+    </div>
+    <div class="card res" id="res" hidden></div>
+  </section>`;
+  const sym=$("phSym");sym.decode&&sym.decode().catch(()=>{});
+  scrollTo(0,0);
+}
+function giveDrug(){
+  const C=cur.C,w=$("wait");
+  sfx.give();
+  $("give").hidden=true;$("gaveRow").hidden=false;$("gaveTxt").textContent=C.gave;
+  $("wt").textContent=C.wait;
+  const dur=reduced()?700:2000;w.style.setProperty("--wdur",dur/1000+"s");
+  w.classList.add("on");setTimeout(sfx.tick,250);
+  $("media").scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"});
+  let done=false;
+  const fin=()=>{if(done)return;done=true;clearTimeout(tm);w.classList.remove("on");w.onclick=null;showSymptoms()};
+  const tm=setTimeout(fin,dur);w.onclick=fin;
+}
+function showSymptoms(){
+  const C=cur.C;
+  $("phSym").classList.remove("hide");sfx.reveal();
+  if(C.credit)$("mcredit").hidden=false;
+  $("chart").classList.add("compact");
+  $("after").hidden=false;
+  const v=$("clip");if(v){v.play().catch(()=>{})}
+  if(!C.orders.length)$("formCard").hidden=false;
+}
+function pickOrder(k,v){
+  const o=cur.C.orders[k];if(cur.orders[k])return;
+  const right=(v==="ok")===o.ok, box=$("ord"+k), say=$("say"+k);
+  if(right){
+    cur.orders[k]=v;box.classList.add("done");
+    say.className="say ok";say.textContent=(o.ok?"👍 Go ahead":"✋ Stopped")+": good call.";
+    sfx.correct();
+    if(cur.orders.every(Boolean)){$("formCard").hidden=false;setTimeout(()=>$("formCard").scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"}),250)}
+  }else{
+    cur.miss=true;
+    const b=box.querySelector(`[data-v="${v}"]`);b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");
+    say.className="say bad";say.textContent="🤔 Think again. "+o.clue;
+    sfx.wrong();brainPop(4);
+  }
+}
+function fieldIds(){const ids=["drug","syn"];const mn=cur.C.mn&&MN[cur.C.mn];if(mn)mn.slots.forEach((_,k)=>ids.push("m"+k));return ids}
+function inputOf(f){return document.querySelector(`input[data-f="${f}"]`)}
+function setNote(f,r,msg){const n=$("n-"+f);n.className="note "+(r==="ok"?"ok":r==="bad"?"bad":r==="nudge"||r==="empty"?"tip":"");n.textContent=msg||""}
+function gradeMnemonics(){
+  const C=cur.C,mn=MN[C.mn];if(!mn)return {};
+  const used=new Set(),out={};
+  mn.slots.forEach((s,k)=>{if(cur.locked["m"+k])used.add(cur.locked["m"+k])});
+  mn.slots.forEach(([L,allowed],k)=>{
+    const f="m"+k;if(cur.locked[f])return;
+    const val=inputOf(f).value;
+    if(!norm(val)){out[f]={r:"empty",msg:"Type the "+L+" word."};return}
+    const ids=recog(val,["mn"]).map(h=>h.id);
+    const free=ids.find(id=>allowed.includes(id)&&!used.has(id));
+    if(free){used.add(free);out[f]={r:"ok",id:free,msg:"✓ "+MNAME[free]};return}
+    const dup=ids.find(id=>allowed.includes(id));
+    if(dup){out[f]={r:"bad",msg:"You already have "+MNAME[dup]+". What's the other "+L+"?"};return}
+    const other=ids.find(id=>mn.slots.some(([,a])=>a.includes(id)));
+    if(other){const L2=mn.slots.find(([,a])=>a.includes(other))[0];out[f]={r:"bad",msg:"That's the "+L2+" word. What goes with "+L+"?"};return}
+    out[f]={r:"bad",msg:"Not one of the "+C.mn+" words for "+mn.about+"."};
+  });
+  return out;
+}
+function check(){
+  if(!cur||cur.ended)return;
+  const C=cur.C,res={};
+  if(!cur.locked.drug)res.drug=gradeDrug(inputOf("drug").value,C);
+  if(!cur.locked.syn)res.syn=gradeSyn(inputOf("syn").value,C);
+  Object.assign(res,gradeMnemonics());
+  let bad=0,open=0;
+  for(const [f,g] of Object.entries(res)){
+    const inp=inputOf(f);setNote(f,g.r,g.msg);
+    inp.classList.remove("bad","ok");
+    if(g.r==="ok"){cur.locked[f]=g.id||true;inp.classList.add("ok");inp.readOnly=true}
+    else if(g.r==="bad"){bad++;void inp.offsetWidth;inp.classList.add("bad")}
+    else open++;
+  }
+  /* 911 */
+  if(!cur.locked.nine){
+    const btns=[...document.querySelectorAll("[data-nine]")];btns.forEach(b=>b.classList.remove("bad"));
+    if(cur.nine==null){open++;setNote("nine","empty","Choose one.")}
+    else if((cur.nine==="1")===C.nine){cur.locked.nine=true;btns.forEach(b=>{b.disabled=true;b.classList.toggle("ok",b.dataset.nine===cur.nine)});setNote("nine","ok",C.nine?"✓ Call 911":"✓ Handle it in clinic")}
+    else{bad++;const b=btns.find(x=>x.dataset.nine===cur.nine);void b.offsetWidth;b.classList.add("bad");setNote("nine","bad",C.nine?"Look at how sick he is. Can your clinic handle this safely?":"Is this truly an emergency your clinic can't handle?")}
+  }
+  const all=fieldIds().every(f=>cur.locked[f])&&cur.locked.nine;
+  const msg=$("msg");
+  if(all){msg.hidden=true;return solve()}
+  if(bad){
+    cur.miss=true;sfx.wrong();brainPop(4);
+    msg.hidden=false;
+    msg.innerHTML=`<p>🔎 <b>Not yet.</b> Look it up in the 📖 ${esc(C.src)}, then come back when you're ready.</p><div class="two"><button type="button" id="again">✏️ Try again</button><button type="button" id="later">↩︎ Come back later</button></div>`;
+  }else{
+    msg.hidden=false;msg.innerHTML=`<p>💡 Almost. Read the yellow notes and fill in the rest.</p>`;
+  }
+  const firstOpen=fieldIds().find(f=>!cur.locked[f]);
+  msg.scrollIntoView({block:"nearest",behavior:reduced()?"auto":"smooth"});
+  if(firstOpen&&!bad)inputOf(firstOpen).focus({preventScroll:true});
+}
+function tryAgain(){const f=fieldIds().find(x=>!cur.locked[x]);if(f){const i=inputOf(f);i.focus();i.select()}else $("nine").scrollIntoView({block:"center"})}
+function comeBackLater(){
+  const id=cur.id;cur.ended=true;
+  if(!isDone(id))setStatus(id,2);
+  run.results[id]="later";
+  const q=run.queue;q.splice(Math.min(2,q.length),0,id);
+  toast(q.length>1?"↩︎ This case comes back after a couple more.":"↩︎ It's the last one, so it's up next. Look it up first!");
+  nextCase();
+}
+function solve(){
+  const C=cur.C,first=!cur.miss;cur.ended=true;
+  document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
+  setStatus(C.id,first?1:3);run.results[C.id]=first?"first":"after";
+  $("phSym").classList.add("hide");const cp=$("cap");cp.textContent=C.okCap;cp.classList.add("show");$("mcredit").hidden=true;
+  const v=$("clip");if(v)v.pause();
+  sfx.win();first?brainHappy():brainPop(3);
+  const r=$("res");
+  r.innerHTML=`<h2>${first?"⭐ Nailed it on the first try":"✅ Solved"}: ${esc(C.name)}</h2>
+    <div class="okfig"><img src="${url(IMG.okay)}" alt="${esc(OKAY_ALT)}"><p>${esc(C.okCap)}</p></div>
+    <ul class="why">${C.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+    <p class="ninewhy"><b>${C.nine?"🚑":"🏥"}</b> ${esc(C.nineWhy)}</p>
+    ${C.orders.length?`<p class="kick" style="margin-top:14px">📋 Your team's ideas</p><ul class="ords">${C.orders.map(o=>`<li><span>${o.ok?"👍":"✋"}</span><span>${esc(o.t)}<small>${esc(o.why)}</small></span></li>`).join("")}</ul>`:""}
+    <div class="miss">🚨 Can't miss: ${esc(C.miss)}</div>
+    <p class="src">📖 ${esc(C.src)}</p>
+    <button class="primary big" id="next" type="button">${run.queue.length?"Next patient →":"Finish the round →"}</button>`;
+  r.hidden=false;
+  setTimeout(()=>r.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"}),350);
+}
+function renderSummary(){
+  document.body.classList.remove("incase");
+  const ids=Object.keys(run.results).map(Number);
+  const first=ids.filter(i=>run.results[i]==="first").length,after=ids.filter(i=>run.results[i]==="after").length,later=ids.filter(i=>run.results[i]==="later").length;
+  if(later===0&&after===0&&first)setTimeout(()=>brainPop(2),300);else if(first+after)setTimeout(()=>brainPop(3),300);
+  if(first+after)sfx.win();
+  const left=CASES.filter(c=>!isDone(c.id)).length;
+  app.innerHTML=`<header class="hero"><h1>🏁 Round done</h1><p class="sub">⭐ ${first} on the first try · ✓ ${after} after a look-up${later?` · ↩︎ ${later} to come back to`:""}</p></header>
+  <div class="card">${ids.map(i=>{const c=byId.get(i),r=run.results[i];return `<div class="sumrow"><span>${r==="first"?"⭐":r==="after"?"✓":"↩︎"}</span><span>${isDone(i)?esc(c.name):"Case: "+esc(c.menu)}</span></div>`}).join("")}</div>
+  <button class="primary big" id="go" type="button">${left?`▶︎ Keep going · ${left} to go`:"▶︎ Play all cases again"}</button>
+  <button class="big" id="home" type="button">‹ Back to the cases</button>`;
+  run=null;scrollTo(0,0);
+}
+
+/* ---------- events ---------- */
+app.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-open]");if(!t)return;
+  if(t.id==="go")return startRun();
+  if(t.dataset.open)return startRun(+t.dataset.open);
+  if(t.id==="home"){if(cur&&!cur.ended&&cur.miss&&!isDone(cur.id))setStatus(cur.id,2);return renderHome()}
+  if(t.id==="snd"){soundOn=!soundOn;setCookie(SK,soundOn?"1":"0");lsSet(SK,soundOn?"1":"0");t.textContent=soundOn?"🔊":"🔇";if(soundOn)sfx.pick();return}
+  if(t.id==="give")return giveDrug();
+  if(t.dataset.ord!=null)return pickOrder(+t.dataset.ord,t.dataset.v);
+  if(t.dataset.nine!=null&&cur&&!cur.locked.nine){cur.nine=t.dataset.nine;document.querySelectorAll("[data-nine]").forEach(b=>{b.classList.toggle("sel",b===t);b.classList.remove("bad")});setNote("nine","","");sfx.pick();return}
+  if(t.id==="check")return check();
+  if(t.id==="again")return tryAgain();
+  if(t.id==="later")return comeBackLater();
+  if(t.id==="next")return nextCase();
+});
+app.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"||!e.target.matches("input.ans"))return;
+  e.preventDefault();
+  const open=fieldIds().filter(f=>!cur.locked[f]).map(inputOf);
+  const i=open.indexOf(e.target);
+  if(i>=0&&i<open.length-1)open[i+1].focus();
+  else{e.target.blur();if(cur.nine==null&&!cur.locked.nine)$("nine").scrollIntoView({block:"center",behavior:"smooth"});else check()}
+});
+app.addEventListener("input",e=>{if(e.target.matches("input.ans")){e.target.classList.remove("bad");const f=e.target.dataset.f,n=$("n-"+f);if(n&&n.classList.contains("bad"))setNote(f,"","")}});
+
+$("copyCode").onclick=async()=>{const code=encode();try{await navigator.clipboard.writeText(code);toast("📋 Backup code copied: "+code)}catch(e){prompt("Copy this backup code:",code)}};
+$("restore").onclick=()=>{const v=prompt("Paste your backup code (it starts with c1.):");if(v==null)return;const p=decode(v);if(!p)return toast("⚠︎ That code didn't work.");prog=p;save();renderHome();toast("✓ Progress restored.")};
+$("reset").onclick=()=>{if(!confirm("Clear all saved progress on this device? This can't be undone."))return;prog={};delCookie(CK);lsDel(LK);save();renderHome();toast("Progress cleared.")};
+$("refreshApp").onclick=()=>{$("refreshApp").textContent="Refreshing…";location.replace(location.pathname+"?r="+Date.now())};
+
+load();save();renderHome();
+</script>
+</body>
+</html>
