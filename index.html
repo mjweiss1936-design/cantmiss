@@ -138,6 +138,33 @@ input.ans.bad{border-color:var(--bad);animation:shake .35s}
 .toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translate(-50%,-12px);max-width:min(92vw,440px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.4;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- antipsychotic review ---------- */
+.revcard{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;margin-top:12px;padding:12px 14px;border-radius:18px;border:1.5px solid var(--accent);background:var(--soft)}
+.revcard .ico{font-size:34px;line-height:1;text-align:center}
+.revcard b{display:block;font:800 16px/1.25 var(--round);color:var(--accent)}
+.revcard small{display:block;color:var(--muted);font-size:13px;line-height:1.3;margin-top:2px}
+.vs{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:520px){.vs{grid-template-columns:1fr 1fr;gap:10px}}
+.vsc{border-top:6px solid var(--gc)}
+.vsc p{margin:6px 0;font-size:15px;line-height:1.42}
+.revh{margin:22px 0 0;font:800 21px/1.2 var(--round)}
+.apg{margin-top:12px;border-radius:20px;background:var(--card);border:1px solid var(--line);border-left:7px solid var(--gc);padding:12px 14px 6px}
+.apg h3{margin:0;font:800 17px/1.25 var(--round)}
+.apg>p{margin:2px 0 4px;font-size:13.5px}
+.apd{padding:10px 0;border-top:1px solid var(--line)}
+.apd:first-of-type{border-top:0}
+.apd.hit{background:color-mix(in srgb,var(--gc) 9%,transparent);margin:0 -8px;padding:10px 8px;border-radius:12px}
+.apn{font-size:16.5px;line-height:1.3}
+.apn b{font:800 17px/1.3 var(--round)}
+.lai{display:inline-block;font:750 11.5px/1 var(--round);padding:4px 7px;border-radius:999px;background:var(--soft);color:var(--accent);vertical-align:2px}
+.apd p{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ch{font:700 12px/1.2 var(--round);padding:5px 9px;border-radius:999px;background:var(--soft);color:var(--text);border:1px solid transparent}
+.ch.on{background:var(--accent);color:var(--onaccent)}
+.chips.big .ch{font-size:13.5px;padding:8px 11px;min-height:36px;border-color:var(--line);background:var(--card)}
+.chips.big .ch.on{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.filt #indCount{margin:8px 0 0;font-size:13.5px}
+
 /* ---------- footer ---------- */
 .foot{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;font-size:13px}
 .foot p{margin:8px 0}
@@ -719,7 +746,7 @@ function gradeSyn(text,C){
 
 /* ---------- storage: cookie first, localStorage as a backup copy ---------- */
 const PATH=location.pathname.replace(/[^/]*$/,"")||"/";
-const CK="cantmiss_progress",LK="cantmiss-progress-v1",SK="cantmiss_sound";
+const CK="cantmiss_progress",LK="cantmiss-progress-v1",SK="cantmiss_sound",RK="cantmiss_reviewed";
 function cookieAttrs(age){return "; Max-Age="+age+"; Path="+PATH+"; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"")}
 function getCookie(n){const m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):null}
 function setCookie(n,v){try{document.cookie=n+"="+encodeURIComponent(v)+cookieAttrs(34560000);return getCookie(n)===v}catch(e){return false}}
@@ -788,6 +815,87 @@ const thumbOf=c=>c.img;
 const BADGE={0:"🆕",1:"⭐",2:"↩︎",3:"✓"};
 const STLINE={0:"New",1:"Solved on the first try",2:"Come back to this one",3:"Solved after a look-up"};
 
+/* ======================================================================
+   ANTIPSYCHOTIC REVIEW (shown before the cases). Indications: FDA labeling. Side effects: Manual pp. 306–313.
+   ====================================================================== */
+const IND={scz:"Schizophrenia",schaff:"Schizoaffective",mania:"Bipolar mania",bpdep:"Bipolar depression",maint:"Bipolar maintenance",
+ mdd:"Depression add-on",trs:"Treatment-resistant",autism:"Autism irritability",tour:"Tourette's",agit:"Acute agitation",
+ dem:"Alzheimer's agitation",pdp:"Parkinson's psychosis",gi:"Nausea & vomiting",anx:"Anxiety (short-term)",beh:"Severe child behavior"};
+const APG=[
+ {k:"high",gen:1,c:"#c0392b",t:"🔴 High potency",s:"Lots of EPS, little sedation"},
+ {k:"mid",gen:1,c:"#d9822b",t:"🟠 Mid potency",s:"In between"},
+ {k:"low",gen:1,c:"#c9a227",t:"🟡 Low potency",s:"Sedation, anticholinergic effects, orthostasis; less EPS"},
+ {k:"done",gen:2,c:"#1f8a5b",t:"🟢 The “-dones”",s:"Serotonin-dopamine antagonists"},
+ {k:"pine",gen:2,c:"#2a6fb0",t:"🔵 The “-pines”",s:"More sedation and weight gain"},
+ {k:"pip",gen:2,c:"#7b4bb7",t:"🟣 Partial agonists (“-pip” / “-rip”)",s:"Dopamine partial agonists: watch for akathisia"},
+ {k:"other",gen:2,c:"#4b7f86",t:"🩵 Newer SGA",s:""},
+ {k:"beyond",gen:3,c:"#5a6b7d",t:"⚪ Beyond dopamine blockade",s:"No D2 block, so no EPS"},
+ {k:"hidden",gen:4,c:"#8a5a44",t:"🕵️ Hidden dopamine blockers",s:"Not antipsychotics, but they cause EPS, NMS and TD"}];
+const AP=[
+ {g:"high",n:"Haloperidol",b:"Haldol",lai:1,ind:["scz","tour","beh"],w:"Very high EPS. Decanoate shot every 4 weeks."},
+ {g:"high",n:"Fluphenazine",b:"Prolixin",lai:1,ind:["scz"],w:"Very high EPS. Decanoate shot every 2–3 weeks."},
+ {g:"high",n:"Thiothixene",b:"Navane",ind:["scz"],w:"High EPS."},
+ {g:"high",n:"Trifluoperazine",b:"Stelazine",ind:["scz","anx"],w:"High EPS."},
+ {g:"high",n:"Pimozide",b:"Orap",ind:["tour"],w:"Tourette's only. QTc prolongation; many CYP3A4 interactions."},
+ {g:"mid",n:"Perphenazine",b:"Trilafon",ind:["scz","gi"],w:"Did about as well as most SGAs in the CATIE trial."},
+ {g:"mid",n:"Loxapine",b:"Loxitane, Adasuve",ind:["scz","agit"],w:"Inhaled form for acute agitation can cause bronchospasm: not with asthma or COPD."},
+ {g:"low",n:"Chlorpromazine",b:"Thorazine",ind:["scz","mania","gi","beh"],w:"Sedation, orthostasis, photosensitivity. Also for hiccups, tetanus and porphyria."},
+ {g:"low",n:"Thioridazine",b:"Mellaril",ind:["scz","trs"],w:"QTc prolongation; retinal pigmentation above 800 mg/day. Only for schizophrenia that failed other drugs."},
+ {g:"done",n:"Risperidone",b:"Risperdal",lai:1,ind:["scz","mania","maint","autism"],w:"Raises prolactin the most. EPS climbs above 6 mg/day."},
+ {g:"done",n:"Paliperidone",b:"Invega",lai:1,ind:["scz","schaff"],w:"Risperidone's active metabolite; cleared by the kidneys. Monthly, 3-month and 6-month shots."},
+ {g:"done",n:"Ziprasidone",b:"Geodon",ind:["scz","mania","maint","agit"],w:"QTc prolongation. Take with a meal of 500+ calories. Little weight gain."},
+ {g:"done",n:"Lurasidone",b:"Latuda",ind:["scz","bpdep"],w:"Take with food (350+ calories). Akathisia. Little weight gain."},
+ {g:"done",n:"Iloperidone",b:"Fanapt",ind:["scz","mania"],w:"Strong alpha-1 block: titrate slowly because of orthostasis."},
+ {g:"pine",n:"Clozapine",b:"Clozaril",ind:["trs"],w:"The only drug for treatment-resistant schizophrenia; also lowers suicide risk. ANC checks for neutropenia; myocarditis, seizures, drooling, constipation."},
+ {g:"pine",n:"Olanzapine",b:"Zyprexa",lai:1,ind:["scz","mania","maint","agit","bpdep","mdd"],w:"Most weight gain and diabetes risk after clozapine. With fluoxetine for bipolar and treatment-resistant depression. Relprevv shot: 3-hour watch for post-injection delirium."},
+ {g:"pine",n:"Quetiapine",b:"Seroquel",ind:["scz","mania","bpdep","maint","mdd"],w:"Sedating; orthostasis; weight gain. Very little EPS. The XR form is the depression add-on."},
+ {g:"pine",n:"Asenapine",b:"Saphris",ind:["scz","mania","maint"],w:"Under the tongue: no food or drink for 10 minutes. Numb mouth. Also a skin patch."},
+ {g:"pip",n:"Aripiprazole",b:"Abilify",lai:1,ind:["scz","mania","maint","mdd","autism","tour"],w:"Akathisia. Little weight gain; lowers prolactin."},
+ {g:"pip",n:"Brexpiprazole",b:"Rexulti",ind:["scz","mdd","dem"],w:"Less akathisia than aripiprazole. The first drug approved for agitation in Alzheimer's dementia."},
+ {g:"pip",n:"Cariprazine",b:"Vraylar",ind:["scz","mania","bpdep","mdd"],w:"Long-acting metabolites: effects and side effects linger for weeks. Akathisia."},
+ {g:"other",n:"Lumateperone",b:"Caplyta",ind:["scz","bpdep","mdd"],w:"Bipolar I and II depression. Low EPS and metabolic risk."},
+ {g:"beyond",n:"Pimavanserin",b:"Nuplazid",ind:["pdp"],w:"Blocks 5-HT2A only, so it won't worsen Parkinson's movement symptoms."},
+ {g:"beyond",n:"Xanomeline-trospium",b:"Cobenfy",ind:["scz"],w:"A muscarinic agonist with a blocker that stays outside the brain. No EPS or prolactin rise; nausea, constipation, urinary retention."},
+ {g:"hidden",n:"Prochlorperazine",b:"Compazine",ind:["gi"],w:"A common cause of dystonia and akathisia after an ER visit for nausea or migraine."},
+ {g:"hidden",n:"Metoclopramide",b:"Reglan",ind:["gi"],w:"Boxed warning for tardive dyskinesia. Also used for gastroparesis."},
+ {g:"hidden",n:"Promethazine",b:"Phenergan",ind:["gi"],w:"A weaker dopamine blocker, but it can still cause EPS."},
+ {g:"hidden",n:"Droperidol",b:"Inapsine",ind:["gi"],w:"Used for nausea and agitation in the ER. QTc boxed warning."}];
+let revInd=null;
+function renderReview(){
+  document.body.classList.add("incase");cur=null;revInd=null;
+  const seen=(getCookie(RK)??lsGet(RK))==="1";
+  const drugCard=d=>`<div class="apd" data-ind="${d.ind.join(" ")}"><div class="apn"><b>${esc(d.n)}</b> <span class="muted">(${esc(d.b)})</span>${d.lai?` <span class="lai" title="Long-acting injection">💉 LAI</span>`:""}</div>
+    <div class="chips">${d.ind.map(i=>`<span class="ch" data-c="${i}">${esc(IND[i])}</span>`).join("")}</div><p>⚠️ ${esc(d.w)}</p></div>`;
+  const grp=g=>`<section class="apg" style="--gc:${g.c}"><h3>${g.t}</h3>${g.s?`<p class="muted">${esc(g.s)}</p>`:""}${AP.filter(d=>d.g===g.k).map(drugCard).join("")}</section>`;
+  const head=(t,s)=>`<h2 class="revh">${t}</h2>${s?`<p class="sub">${s}</p>`:""}`;
+  app.innerHTML=`<div class="top"><button class="ghost" id="home" type="button">‹ Cases</button><span class="pos">Step 1 · Review</span>${seen?`<button class="ghost" id="go" type="button">Skip ›</button>`:`<span style="width:60px"></span>`}</div>
+  <header class="hero"><h1>📚 Antipsychotic review</h1><p class="sub">Know your drugs before you meet the patients. Every case starts with one of these.</p></header>
+  <div class="vs">
+    <div class="card vsc" style="--gc:#c0392b"><p class="kick">1st generation · “typical” · 1950s</p><p><b>Blocks D2</b> receptors. Treats positive symptoms; can worsen negative ones.</p><p>⚠️ <b>EPS, TD, NMS</b>, prolactin rise</p><p class="muted">High potency = more EPS. Low potency = more sedation, anticholinergic effects and orthostasis.</p></div>
+    <div class="card vsc" style="--gc:#1f8a5b"><p class="kick">2nd generation · “atypical” · 1990s+</p><p><b>Blocks D2 and 5-HT2A</b>. Treats positive and negative symptoms.</p><p>⚠️ <b>Metabolic</b>: weight, glucose, lipids. Less EPS and TD.</p><p class="muted">Check weight, BMI, waist, lipids and glucose. Partial agonists: akathisia.</p></div>
+  </div>
+  <div class="miss">🚨 Every antipsychotic carries a boxed warning: higher risk of death in older adults with dementia-related psychosis.</div>
+  <div class="card filt"><p class="kick">🔎 Tap an indication to see which drugs have it</p><div class="chips big" id="indChips">${Object.entries(IND).map(([k,v])=>`<button type="button" class="ch" data-c="${k}" data-ind-pick="${k}">${esc(v)}</button>`).join("")}</div><p class="muted" id="indCount">Tap again to clear.</p></div>
+  ${head("1st generation (typical)","")}${APG.filter(g=>g.gen===1).map(grp).join("")}
+  ${head("2nd generation (atypical)","")}${APG.filter(g=>g.gen===2).map(grp).join("")}
+  ${head("Newer and hidden","")}${APG.filter(g=>g.gen>2).map(grp).join("")}
+  <p class="src">📖 Side effects: Manual pp. 306–313. Indications: current FDA labeling. 💉 LAI = long-acting injection available.</p>
+  <button class="primary big" id="go" type="button">I've reviewed them ▶︎ Start the cases</button>`;
+  lsSet(RK,"1");setCookie(RK,"1");
+  scrollTo(0,0);
+}
+function pickInd(k){
+  revInd=revInd===k?null:k;
+  document.querySelectorAll("[data-ind-pick]").forEach(b=>b.classList.toggle("on",b.dataset.indPick===revInd));
+  let n=0;
+  document.querySelectorAll(".apd").forEach(d=>{const has=!revInd||d.dataset.ind.split(" ").includes(revInd);d.hidden=!has;d.classList.toggle("hit",!!revInd&&has);if(revInd&&has)n++;
+    d.querySelectorAll(".ch").forEach(c=>c.classList.toggle("on",c.dataset.c===revInd))});
+  document.querySelectorAll(".apg").forEach(g=>g.hidden=!!revInd&&!g.querySelector(".apd.hit"));
+  document.querySelectorAll(".revh").forEach(h=>{let e=h.nextElementSibling,any=false;while(e&&e.classList.contains("apg")){if(!e.hidden)any=true;e=e.nextElementSibling}h.hidden=!any});
+  $("indCount").textContent=revInd?`${n} drug${n===1?"":"s"} approved for ${IND[revInd].toLowerCase()}. Tap again to clear.`:"Tap again to clear.";
+  sfx.pick();
+}
+
 /* ---------- home ---------- */
 let run=null, cur=null;
 function renderHome(){
@@ -798,8 +906,9 @@ function renderHome(){
     <p class="sub">PMHNP · Your clinic · Give the drug, see what happens, then act</p>
     <div class="stats"><span>${solved} of ${n} solved</span><span class="good">⭐ ${first} on the first try</span>${later?`<span class="bad">↩︎ ${later} to finish</span>`:""}</div>
     <div class="track" aria-hidden="true"><span style="width:${first/n*100}%;background:var(--good)"></span><span style="width:${(solved-first)/n*100}%;background:color-mix(in srgb,var(--good) 50%,transparent)"></span><span style="width:${later/n*100}%;background:var(--bad)"></span></div>
-    <button class="primary big" id="go" type="button">${todo?(solved||later?`▶︎ Continue · ${todo} to go`:"▶︎ Start the cases"):"▶︎ Play all cases again"}</button>
+    <button class="primary big" id="start" type="button">${todo?(solved||later?`▶︎ Continue · ${todo} to go`:"▶︎ Start the cases"):"▶︎ Play all cases again"}</button>
   </header>
+  <button class="revcard" id="rev" type="button"><span class="ico" aria-hidden="true">📚</span><span><b>Step 1 · Antipsychotic review</b><small>1st and 2nd generation, every drug and what it's approved for</small></span><span aria-hidden="true">›</span></button>
   <div class="how card"><b>How each case works</b><ol>
     <li>Meet the patient in your clinic and give the drug.</li>
     <li>Time passes. See what happened.</li>
@@ -1029,6 +1138,8 @@ function renderSummary(){
 app.addEventListener("click",e=>{
   const t=e.target.closest("button,[data-open]");if(!t)return;
   if(t.id==="go")return startRun();
+  if(t.id==="start"||t.id==="rev")return renderReview();
+  if(t.dataset.indPick)return pickInd(t.dataset.indPick);
   if(t.dataset.open)return startRun(+t.dataset.open);
   if(t.id==="home"){if(cur&&!cur.ended&&cur.miss&&!isDone(cur.id))setStatus(cur.id,2);return renderHome()}
   if(t.id==="snd"){soundOn=!soundOn;setCookie(SK,soundOn?"1":"0");lsSet(SK,soundOn?"1":"0");t.textContent=soundOn?"🔊":"🔇";if(soundOn)sfx.pick();return}

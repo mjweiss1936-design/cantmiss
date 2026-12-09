@@ -2,6 +2,9 @@
 
 Phone-first clinical vignettes for PMHNP board prep: https://mjweiss1936-design.github.io/cantmiss/
 
+Step 1 is an antipsychotic review: 1st generation by potency, 2nd generation by family, newer non-dopamine drugs and hidden
+dopamine blockers, each with its FDA indications (tap an indication to filter). Then the cases.
+
 Each case: meet the patient in your outpatient clinic → give the drug → time passes → see what happened →
 stop your team's risky ideas → type the drug that treats it, what the first drug caused (plus every FEVER / SSSS word),
 and decide whether to call 911. Answers are never shown: on a miss, look it up and come back.
