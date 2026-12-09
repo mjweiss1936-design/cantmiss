@@ -181,7 +181,7 @@ body.incase .foot{display:none}
    ====================================================================== */
 const IMG={
   okay:"resources/im okay.jpg", neck:"resources/ahh my neck.jpg", eyes:"resources/eyes up.jpg", jaw:"resources/lockjaw.jpg",
-  aka:"resources/aka.jpg", ss:"resources/seratonin syndrome.jpg", unc:"resources/uncomfortable.jpg", dis:"resources/distressed.jpg", pupils:"commons/pupils.jpg"
+  aka:"resources/aka.jpg", ss:"resources/seratonin syndrome.jpg", park:"resources/parkinson-clean.jpg", td:"resources/tardive.jpg", unc:"resources/uncomfortable.jpg", dis:"resources/distressed.jpg", pupils:"commons/pupils.jpg"
 };
 const OKAY_ALT="Your patient: a calm man in a gray T-shirt.";
 const BENZOS=["lorazepam","clonazepam","diazepam","midazolam","alprazolam","chlordiazepoxide"];
@@ -355,6 +355,87 @@ const CASES=[
  miss:"Check for asthma before you give propranolol.",
  src:"Manual pp. 256 (propranolol), 307 (lurasidone), 311 (EPS table)"},
 
+{id:8, menu:"Risperidone raised for schizoaffective disorder", name:"Drug-induced parkinsonism",
+ img:IMG.park, alt:"A man with a blank, unmoving face, his right hand held out in front of him.",
+ who:"48-year-old man", dx:"Schizoaffective disorder, bipolar type. The voices are back", meds:"Risperidone 2 mg daily",
+ give:"💊 Raise risperidone to 6 mg daily", gave:"Risperidone raised to 6 mg daily", wait:"3 weeks pass…", when:"3 weeks later",
+ scene:"His wife says he's “like a zombie” and thinks his depression is back. His face barely moves and he rarely blinks. He walks in with small, shuffling steps, a little stooped, his arms not swinging. His right hand trembles at rest, as if rolling a pill, and settles when he reaches for something. When you bend his elbow, it gives in little catches, like a ratchet.",
+ vit:["🌡️ 98.4 °F","❤️ 78","BP 122/76","💨 RR 14"],
+ cause:"the risperidone",
+ orders:[
+  {t:"Your colleague: “Flat face, slowed down, no interest. His depression is back. Start sertraline.”", ok:false,
+   clue:"Is that a flat mood, or a face that can't move? Check his hands and elbows.",
+   why:"A masklike face is often mistaken for blunted affect or depression. The tremor, shuffling and cogwheel rigidity started after the risperidone went up."},
+  {t:"His primary care doctor: “Looks like Parkinson's disease. Start carbidopa-levodopa.”", ok:false,
+   clue:"What changed 3 weeks ago? And what could levodopa do to his psychosis?",
+   why:"This is drug-induced: it began weeks after a dose increase. Levodopa can worsen psychosis; treat the cause instead."},
+  {t:"Your nurse: “Let's check his walking and fall risk before he leaves.”", ok:true,
+   clue:"Is checking his fall risk ever wrong?", why:"Good: shuffling and a stooped posture raise the risk of falls."}],
+ drug:["benztropine","amantadine","trihexyphenidyl"],
+ also:{benztropine:"Amantadine works too, and is easier on memory in older adults.",amantadine:"Benztropine (an anticholinergic) is the usual first choice.",trihexyphenidyl:"Benztropine is the usual first choice."},
+ drugOk:{diphenhydramine:"✓ Diphenhydramine works, but it's sedating. Benztropine is the usual daily choice."},
+ not:{levodopa:"Levodopa is for Parkinson's disease and can worsen psychosis. This one is drug-induced.",
+      ropinirole:"Dopamine agonists like ropinirole can worsen psychosis. This is drug-induced: treat the cause.",
+      pramipexole:"Dopamine agonists like pramipexole can worsen psychosis. This is drug-induced: treat the cause.",
+      propranolol:"Propranolol is for akathisia. This tremor comes with stiffness and slowness.",
+      ...all(["valbenazine","deutetrabenazine","tetrabenazine"],"VMAT2 inhibitors are for tardive dyskinesia, and they can make parkinsonism worse."),
+      ...all(["sertraline","fluoxetine"],"This isn't depression: a masklike face with tremor and rigidity is a side effect."),
+      ...all(APS,"More dopamine blockade makes parkinsonism worse.")},
+ syn:["parkinsonism"],
+ synNudge:{pd:"Close: it looks like Parkinson's disease, but a drug caused it. What's it called then?"},
+ synNot:{depression:"A masklike face is often mistaken for blunted affect or depression. Look at the tremor, shuffling and rigidity.",
+         akathisia:"Akathisia is restless and can't sit still. He's slow and stiff.",
+         td:"Tardive dyskinesia is writhing mouth and tongue movement after months to years. He's slow and stiff after 3 weeks.",
+         ...all(["dystonia","torticollis","oculogyric","trismus","laryngeal"],"Dystonia is a sudden, painful spasm in the first days. This is slow, stiff and shaky after weeks.")},
+ nine:false, nineWhy:"No 911: he's stable. Treat him in clinic and check his fall risk.",
+ okCap:"Two weeks on benztropine and a lower dose: “I feel like myself again.”",
+ why:["Shuffling steps, a stoop, a masklike face, a pill-rolling tremor at rest and cogwheel rigidity, weeks after starting or raising a D2 blocker, is drug-induced parkinsonism (pseudoparkinsonism).",
+      "The masklike face is often mistaken for blunted affect or depression.",
+      "Lower the antipsychotic or switch to one with less EPS, and add an anticholinergic like benztropine. Amantadine is an option, especially in older adults, where anticholinergics cloud memory.",
+      "Carbidopa-levodopa is for Parkinson's disease, and it can worsen psychosis."],
+ miss:"A flat face and slowness after an antipsychotic increase can be parkinsonism, not depression. Check for tremor and rigidity.",
+ src:"Manual pp. 311 (EPS table), 313 (treating EPS)"},
+
+{id:9, menu:"Fluphenazine decanoate for schizophrenia", name:"Tardive dyskinesia",
+ img:IMG.td, alt:"A man pushing his tongue out of his mouth.",
+ who:"50-year-old man", dx:"Schizophrenia. He does best on a shot he can't forget", meds:"None",
+ give:"💉 Start fluphenazine decanoate 25 mg IM every 2 weeks", gave:"Fluphenazine decanoate 25 mg IM every 2 weeks started", wait:"6 years pass…", when:"6 years later",
+ scene:"His voices have stayed quiet for years. Today his sister asks about “the faces he makes.” His tongue keeps pushing out of his mouth, his lips smack and pucker, and his jaw chews on nothing. His fingers move like he's playing piano. He barely notices any of it. His chart shows no movement exam in 3 years.",
+ vit:["🌡️ 98.2 °F","❤️ 72","BP 128/80","💨 RR 14"],
+ cause:"years of fluphenazine",
+ orders:[
+  {t:"Your colleague: “It's EPS. Add benztropine 1 mg twice daily.”", ok:false,
+   clue:"How long has he been on it? Do anticholinergics help late movements?",
+   why:"Anticholinergics don't help tardive dyskinesia and can make it worse. Benztropine is for early EPS like dystonia and parkinsonism."},
+  {t:"Another colleague: “Raise the fluphenazine. A higher dose will hide the movements.”", ok:false,
+   clue:"Would more of the cause help in the long run?",
+   why:"A higher dose can mask TD for a while, but it keeps feeding the cause and can make it worse over time."},
+  {t:"Your nurse: “Let's do an AIMS exam today to get a baseline.”", ok:true,
+   clue:"Could a movement exam hurt?", why:"Yes: an AIMS exam at least every 6 months on a typical antipsychotic, and now to track treatment."}],
+ drug:["valbenazine","deutetrabenazine"],
+ also:{valbenazine:"Deutetrabenazine works too.",deutetrabenazine:"Valbenazine works too."},
+ drugOk:{tetrabenazine:"✓ Tetrabenazine works, but it's dosed three times a day and carries more depression risk. Valbenazine and deutetrabenazine are FDA-approved for TD.",
+         clozapine:"✓ Switching to clozapine (the lowest TD risk) is a real option. A VMAT2 inhibitor treats the movements directly."},
+ half:{...all(["olanzapine","quetiapine","risperidone","aripiprazole","lurasidone","ziprasidone"],"Switching to an atypical antipsychotic is part of the plan. Now name the drug that treats the movements."),
+       ...all(["clonazepam","amantadine"],"That has weak evidence for TD. Name the drug made for it.")},
+ not:{...all(["benztropine","diphenhydramine","trihexyphenidyl"],"Anticholinergics don't help tardive dyskinesia and can make it worse."),
+      propranolol:"Propranolol is for akathisia, an inner restlessness. These movements are involuntary and he barely notices them.",
+      ...all(["haloperidol","fluphenazine","chlorpromazine"],"Another typical antipsychotic keeps feeding the TD."),
+      ...all(["metoclopramide","prochlorperazine"],"That's a dopamine blocker, and it can cause TD itself.")},
+ syn:["td"],
+ synNot:{...all(["dystonia","torticollis","oculogyric","trismus","laryngeal"],"Dystonia is a painful spasm in the first hours to days. These movements came after years."),
+         parkinsonism:"Parkinsonism is slow and stiff. These are writhing, chewing, tongue movements after years.",
+         akathisia:"Akathisia is an inner urge to move. He barely notices these movements.",
+         seizure:"He's awake and talking the whole time. Look at how long he's been on fluphenazine."},
+ nine:false, nineWhy:"No 911: TD isn't an emergency. It needs a treatment plan and regular AIMS exams.",
+ okCap:"Three months on valbenazine: the movements have faded.",
+ why:["Lip smacking, chewing, tongue thrusting and finger movements after more than a year on a typical antipsychotic is tardive dyskinesia.",
+      "It can be permanent. Screen with an AIMS exam at least every 6 months on a typical antipsychotic.",
+      "Treat the movements with a VMAT2 inhibitor (valbenazine or deutetrabenazine), and plan a switch from fluphenazine to an atypical antipsychotic. Clozapine has the lowest risk.",
+      "Anticholinergics like benztropine don't help TD and can make it worse."],
+ miss:"Late, writhing mouth movements are TD, not EPS that benztropine fixes. Do an AIMS exam every 6 months.",
+ src:"Manual pp. 311 (EPS table), 313 (tardive dyskinesia)"},
+
 {id:6, menu:"Haloperidol decanoate during a heat wave", name:"Neuroleptic malignant syndrome (NMS)",
  img:IMG.dis, alt:"A frightened, wide-eyed man in a hospital room.",
  who:"45-year-old man", dx:"Schizophrenia. He keeps refusing his pills", meds:"Haloperidol, raised from 5 to 10 mg twice daily last week",
@@ -500,7 +581,9 @@ const LEX=[
  ["oculogyric","syn","oculogyric crisis","oculogyric"],["trismus","syn","trismus","lockjaw","lock jaw"],
  ["laryngeal","syn","laryngeal dystonia","laryngospasm","laryngeal spasm"],
  ["akathisia","syn","akathisia","akathesia","acathisia"],
- ["parkinsonism","syn","drug induced parkinsonism","parkinsonism","pseudoparkinsonism","pseudo parkinsonism","parkinsons","parkinson","akinesia"],
+ ["parkinsonism","syn","drug induced parkinsonism","parkinsonism","pseudoparkinsonism","pseudo parkinsonism","pseudoparkinsons","akinesia","drug induced parkinsons"],
+ ["pd","syn","parkinsons disease","parkinson disease","parkinsons","parkinson"],
+ ["depression","syn","depression","depressed","major depression","negative symptoms","blunted affect","flat affect","apathy"],
  ["td","syn","tardive dyskinesia","td","tardive"],["nms","syn","neuroleptic malignant syndrome","nms","neuroleptic malignant"],
  ["ss","syn","serotonin syndrome","serotonin toxicity","serotonergic syndrome","serotonin storm","serotonin","serotonergic toxicity"],
  ["acht","syn","anticholinergic toxicity","anticholinergic syndrome","anticholinergic delirium","anticholinergic toxidrome"],
@@ -556,6 +639,7 @@ const SNOTE={
  catatonia:"Catatonia is mutism, posturing and staring.",anxiety:"Think about what was just started. New restlessness or movements after a drug change are a side effect until proven otherwise.",
  seizure:"A seizure doesn't fit: look at what he can still do.",conversion:"Rule out the drug reaction first: something was just started.",rls:"Restless legs are worse at night and lying down.",
  sepsis:"Infection can cause fever, but look at what was just started.",tetanus:"Tetanus follows a wound, not a new medicine.",anaphylaxis:"Anaphylaxis brings hives, swelling and low blood pressure.",heat:"Heat illness raises the risk, but look at what was just started.",
+ pd:"Parkinson's disease comes on slowly over years, without a new drug.",depression:"Look at the timing and the body: a masklike face with tremor and stiffness after a dose increase is a side effect.",
  eps:"Think beyond EPS."};
 const SIGN={torticollis:"torticollis (neck)",oculogyric:"an oculogyric crisis (eyes)",trismus:"trismus (jaw)",laryngeal:"laryngeal dystonia (throat)"};
 const DYS=new Set(["dystonia","torticollis","oculogyric","trismus","laryngeal"]);
@@ -627,6 +711,7 @@ function gradeSyn(text,C){
     if(C.syn.some(s=>EPSIDS.has(s)))return {r:"nudge",msg:"💡 Yes, a movement side effect. Which one? Name it."};
     return {r:"bad",msg:(C.synNot&&C.synNot.eps)||SNOTE.eps}}
   const w=hits.find(x=>x.kind==="syn");
+  const wn=hits.find(x=>C.synNudge&&C.synNudge[x.id]);if(wn)return {r:"nudge",msg:"💡 "+C.synNudge[wn.id]};
   if(w)return {r:"bad",msg:(C.synNot&&C.synNot[w.id])||SNOTE[w.id]||"Not quite."};
   if(recog(text,["drug","class"]).length)return {r:"nudge",msg:"That's a drug. Here, name what it caused."};
   return {r:"nudge",msg:"I don't recognize that. Check the spelling, or look it up."};

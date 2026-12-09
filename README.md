@@ -7,7 +7,7 @@ stop your team's risky ideas → type the drug that treats it, what the first dr
 and decide whether to call 911. Answers are never shown: on a miss, look it up and come back.
 
 Cases: acute dystonia (torticollis, oculogyric crisis, jaw and throat), akathisia (including a patient with asthma),
-NMS, and serotonin syndrome from a hidden culprit (linezolid, tramadol, meperidine or methylene blue).
+drug-induced parkinsonism, tardive dyskinesia, NMS, and serotonin syndrome from a hidden culprit (linezolid, tramadol, meperidine or methylene blue).
 
 - Everything is in `index.html` (no build step). Case ids are stable because saved progress is keyed by id.
 - Progress lives in a cookie (plus a localStorage copy) with a backup code and a clear button.
