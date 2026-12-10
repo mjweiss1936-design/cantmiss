@@ -61,6 +61,22 @@ a{color:var(--accent)}
 .media{position:relative;width:min(100%,46vh,560px);aspect-ratio:1/1;margin:0 auto;border-radius:24px;overflow:hidden;background:#8882;box-shadow:0 12px 30px #0000001f}
 .media img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
 .media img.hide{opacity:0}
+.media .labsheet{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;background:#fbfaf5;color:#1b2330;font:15px/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;transition:opacity .8s ease}
+.media .labsheet.hide{opacity:0}
+.lsh{border-bottom:2px solid #1b2330;padding-bottom:8px}
+.lsh b{display:block;font:800 17px/1.25 var(--round)}
+.lsh small{color:#5b6573;font-size:12.5px}
+.labsheet table{width:100%;border-collapse:collapse}
+.labsheet td{padding:8px 4px;border-bottom:1px dashed #c9ccd2;vertical-align:baseline}
+.labsheet .v{font-weight:800;text-align:right;white-space:nowrap}
+.labsheet .rr{color:#6b7480;font-size:11.5px;text-align:right}
+.labsheet i{font-style:normal;font-size:11px;padding:2px 5px;border-radius:5px;background:#e9b8b3;color:#7a1610}
+.labsheet tr.ll td{background:#ffe1dc;color:#9b1a10;font-size:17px}
+.labsheet tr.ll i{background:#c62a1e;color:#fff}
+.labsheet tr.ll td.rr{font-size:11.5px}
+.lflag{margin-top:auto;padding:9px 11px;border-radius:10px;background:#c62a1e;color:#fff;font:800 14px/1.3 var(--round);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{filter:brightness(1.18)}}
+svg.anc{width:100%;height:auto;display:block;color:var(--text);background:var(--soft);border-radius:16px;padding:6px 4px 2px}
 .cap{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:14px;background:rgba(14,28,44,.84);color:#fff;font:750 15px/1.3 var(--round);text-align:center;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;pointer-events:none}
 .cap.show{opacity:1;transform:none}
 .wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:rgba(8,18,30,.74);color:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
@@ -567,7 +583,54 @@ const CASES=[
       "Call 911 and stop both serotonergic drugs. Benzodiazepines calm agitation; cyproheptadine (a serotonin blocker, by mouth or crushed through a tube) treats moderate to severe cases.",
       "The trap is calling it NMS. Bromocriptine can worsen serotonin syndrome. NMS builds over days with lead-pipe rigidity; serotonin syndrome comes on within hours with clonus and big pupils."],
  miss:"Fever and clonus after a new drug in someone on an SSRI is serotonin syndrome. Read every med list, including discharge meds.",
- src:"Manual pp. 193 (serotonin syndrome), 201 (drug combinations)"}
+ src:"Manual pp. 193 (serotonin syndrome), 201 (drug combinations)"},
+
+{id:10, menu:"Clozapine for treatment-resistant schizophrenia", name:"Severe neutropenia (agranulocytosis) on clozapine",
+ thumb:IMG.okay, alt:"A STAT lab report with a critically low ANC of 380.",
+ labs:{title:"🧪 STAT CBC with differential", sub:"Drawn in your clinic · resulted 11:40",
+  rows:[["WBC","1.6","4.0–11.0 K/µL","L"],["ANC","380","1,500–8,000 /µL","LL"],["Hemoglobin","14.2","13.5–17.5 g/dL",""],["Platelets","231","150–400 K/µL",""]],
+  flag:"⚠️ CRITICAL VALUE: ANC called to the provider"},
+ who:"29-year-old man", dx:"Schizophrenia. Risperidone and then olanzapine failed; he still hears voices and attempted suicide last year", meds:"None now",
+ give:"💊 Start clozapine, titrating slowly to 400 mg/day", gave:"Clozapine started, with weekly ANC checks", wait:"10 weeks pass…", when:"10 weeks later",
+ scene:"His voices are the quietest they've been in years. Today he comes in for his weekly blood draw feeling awful: fever and chills since last night, a very sore throat, and painful sores in his mouth. He's pale and shivering. An hour later the lab calls you with a critical value.",
+ vit:["🌡️ 102.4 °F|hot","❤️ 116|hot","BP 102/64|hot","💨 RR 20","SpO₂ 97%"],
+ chart:{label:"🩸 His ANC (per µL): weeks 1–9, then today",pts:[["1",4300],["2",3900],["3",4000],["4",3600],["5",3400],["6",3100],["7",2700],["8",2300],["9",1800],["Today",380]]},
+ cause:"the clozapine", drugQ:"💊 Besides stopping clozapine, what drug does he need?",
+ orders:[
+  {t:"Urgent care on the phone: “Sounds like strep. I'll send amoxicillin, and he can stay on his clozapine.”", ok:false,
+   clue:"Look at today's ANC before you agree.",
+   why:"With an ANC of 380 and a fever, this is febrile neutropenia: an emergency. Oral antibiotics at home aren't enough, and clozapine has to stop."},
+  {t:"Your colleague: “Clozapine is the only drug that's ever worked for him. Keep it going and recheck the ANC next week.”", ok:false,
+   clue:"What ANC means clozapine has to stop?",
+   why:"An ANC under 1,000 means interrupt clozapine now. Under 500 is severe neutropenia, with daily ANC checks until it recovers."},
+  {t:"Your nurse: “I'm stopping his clozapine today and flagging his chart.”", ok:true,
+   clue:"Is stopping it risky right now?", why:"Right: interrupt it at once. After severe neutropenia, restart only if the benefit clearly outweighs the risk, with hematology's input."},
+  {t:"Your nurse: “Let's put a mask on him and move him out of the waiting room.”", ok:true,
+   clue:"Could protecting him from germs hurt?", why:"Good: with almost no neutrophils, he can't fight infection."}],
+ drug:["filgrastim","cefepime","piptazo","meropenem"],
+ classOk:{c_abx:"✓ Broad-spectrum IV antibiotics, started within the hour in the ER. Filgrastim (G-CSF) can speed recovery too."},
+ also:{filgrastim:"He also needs broad-spectrum IV antibiotics right away.",cefepime:"Filgrastim (G-CSF) can speed his neutrophil recovery too.",piptazo:"Filgrastim (G-CSF) can speed his neutrophil recovery too.",meropenem:"Filgrastim (G-CSF) can speed his neutrophil recovery too."},
+ half:{acetaminophen:"That treats the fever. Now name the drug for the infection or the low neutrophils.",
+       vancomycin:"Vancomycin is sometimes added. Name the broad-spectrum antibiotic, or the drug that boosts neutrophils.",
+       ...all(APS.filter(x=>x!=="clozapine"),"Choosing his next antipsychotic comes later. Right now, name the drug for febrile neutropenia.")},
+ not:{clozapine:"Clozapine caused this. Stop it.",
+      amoxicillin:"Oral amoxicillin at home isn't enough for febrile neutropenia. He needs broad-spectrum IV antibiotics in the hospital.",
+      lithium:"Lithium can nudge the white count up, but it doesn't treat severe neutropenia. He needs antibiotics and G-CSF.",
+      ibuprofen:"An NSAID only treats the fever. He needs antibiotics and G-CSF."},
+ syn:["neutro"],
+ synNudge:{sepsis:"Yes, he may be septic. But what did clozapine do to his blood that let the infection in?"},
+ synNot:{myocarditis:"Myocarditis brings chest pain, a racing heart and a high troponin, usually in the first 4–8 weeks. Look at his ANC.",
+         nms:"NMS brings rigidity, confusion and a very high CK. He's alert and loose, with a fever and an ANC of 380.",
+         ss:"There's no new serotonergic drug, and no clonus. Look at his ANC."},
+ nine:true, nineWhy:"Call 911: a fever with an ANC under 500 is febrile neutropenia. He needs IV antibiotics within the hour, and his blood pressure is already low.",
+ okCap:"Five days later, ANC back above 1,500: “I'm okay.”",
+ why:["A fever, sore throat or mouth sores on clozapine means check the ANC today. An ANC under 500 is severe neutropenia (agranulocytosis).",
+      "Stop clozapine and send him to the ER: febrile neutropenia needs broad-spectrum IV antibiotics fast. Filgrastim (G-CSF) can speed recovery.",
+      "Monitoring uses the ANC alone, not the WBC: weekly for 6 months, every 2 weeks for the next 6, then monthly. Interrupt clozapine if the ANC drops below 1,000; resume when it's back to 1,000 or above (500 is severe).",
+      "People with benign ethnic neutropenia have lower normal counts and their own ANC thresholds.",
+      "Other clozapine can't-misses: myocarditis in the first weeks, seizures at higher doses, severe constipation, and levels that jump when someone stops smoking."],
+ miss:"A fever or sore throat on clozapine means an ANC today. Under 1,000, stop it; under 500 with a fever, get him to the ER.",
+ src:"Manual pp. 103 (fever on clozapine), 306–307 (clozapine), 518 (ANC cutoff)"}
 ];
 
 /* ======================================================================
@@ -597,12 +660,15 @@ const LEX=[
  ["tramadol","drug","tramadol","ultram"],["meperidine","drug","meperidine","demerol","pethidine"],["methyleneblue","drug","methylene blue"],
  ["dextromethorphan","drug","dextromethorphan"],["fentanyl","drug","fentanyl"],["lithium","drug","lithium"],["phentolamine","drug","phentolamine"],
  ["albuterol","drug","albuterol"],["glycopyrrolate","drug","glycopyrrolate"],["ketamine","drug","ketamine"],["thiamine","drug","thiamine"],
+ ["filgrastim","drug","filgrastim","neupogen","gcsf","g csf","granulocyte colony stimulating factor","pegfilgrastim","neulasta"],["cefepime","drug","cefepime","maxipime"],
+ ["piptazo","drug","piperacillin tazobactam","piperacillin","zosyn","pip tazo"],["meropenem","drug","meropenem"],["vancomycin","drug","vancomycin","vanc"],
+ ["amoxicillin","drug","amoxicillin","augmentin","penicillin","azithromycin","zpack","z pack"],
  ["c_anticholinergic","class","anticholinergic","anticholinergics","antimuscarinic","antihistamine"],
  ["c_betablocker","class","beta blocker","beta blockers","betablocker","b blocker"],
  ["c_benzo","class","benzodiazepine","benzodiazepines","benzo","benzos"],
  ["c_dopa","class","dopamine agonist","dopamine agonists"],["c_relax","class","muscle relaxant"],
  ["c_sero","class","serotonin antagonist","serotonin blocker","antiserotonergic","antidote"],
- ["c_vmat","class","vmat2 inhibitor","vmat2","vmat"],["c_ap","class","antipsychotic","antipsychotics","neuroleptic"],["c_ssri","class","ssri","ssris"],
+ ["c_vmat","class","vmat2 inhibitor","vmat2","vmat"],["c_abx","class","antibiotic","antibiotics","broad spectrum antibiotics","iv antibiotics","antibiotic therapy"],["c_ap","class","antipsychotic","antipsychotics","neuroleptic"],["c_ssri","class","ssri","ssris"],
  ["dystonia","syn","acute dystonia","dystonia","dystonic reaction","acute dystonic reaction","dystonic"],
  ["torticollis","syn","torticollis","wry neck","cervical dystonia","retrocollis"],
  ["oculogyric","syn","oculogyric crisis","oculogyric"],["trismus","syn","trismus","lockjaw","lock jaw"],
@@ -619,7 +685,9 @@ const LEX=[
  ["seizure","syn","seizure","seizures","epilepsy","convulsion","status epilepticus"],
  ["conversion","syn","conversion disorder","conversion","functional neurological disorder","functional","malingering","posturing"],
  ["rls","syn","restless legs syndrome","restless legs","restless leg syndrome","rls"],
- ["sepsis","syn","sepsis","infection","septic","pneumonia"],["tetanus","syn","tetanus"],
+ ["sepsis","syn","sepsis","infection","septic","pneumonia","strep throat","strep","pharyngitis","neutropenic sepsis"],
+ ["neutro","syn","severe neutropenia","neutropenia","agranulocytosis","febrile neutropenia","neutropenic fever","low anc","low wbc","leukopenia","bone marrow suppression"],
+ ["myocarditis","syn","myocarditis","cardiomyopathy"],["tetanus","syn","tetanus"],
  ["anaphylaxis","syn","anaphylaxis","allergic reaction","angioedema","allergy"],["heat","syn","heat stroke","heatstroke","heat exhaustion"],
  ["eps","eps","extrapyramidal symptoms","extrapyramidal side effects","extrapyramidal","eps","epse","movement disorder"],
  ["fever","mn","fever","hyperthermia","high temperature","high temp","temperature"],
@@ -632,7 +700,7 @@ const LEX=[
 ];
 const CLASS={c_anticholinergic:["benztropine","diphenhydramine","trihexyphenidyl"],c_betablocker:["propranolol","metoprolol","atenolol","nadolol"],
  c_benzo:BENZOS,c_dopa:["bromocriptine","ropinirole","pramipexole","amantadine"],c_relax:["dantrolene"],c_sero:["cyproheptadine"],
- c_vmat:["valbenazine","deutetrabenazine","tetrabenazine"],c_ap:APS,c_ssri:["sertraline","fluoxetine"]};
+ c_vmat:["valbenazine","deutetrabenazine","tetrabenazine"],c_ap:APS,c_ssri:["sertraline","fluoxetine"],c_abx:["cefepime","piptazo","meropenem","vancomycin","amoxicillin","linezolid"]};
 const CNOTE={c_vmat:"VMAT2 inhibitors treat tardive dyskinesia, which takes months to years to appear.",c_ap:"More dopamine blockade won't fix this.",
  c_ssri:"More serotonin won't fix this.",c_betablocker:"A beta-blocker won't fix this.",c_anticholinergic:"An anticholinergic won't fix this.",
  c_benzo:"A benzodiazepine isn't the main fix here.",c_dopa:"A dopamine agonist won't fix this.",c_relax:"A muscle relaxant won't fix this.",c_sero:"A serotonin blocker won't fix this."};
@@ -655,7 +723,8 @@ const DNOTE={
  sertraline:"Sertraline is an SSRI.",fluoxetine:"Fluoxetine is an SSRI.",linezolid:"Linezolid is an antibiotic that's also an MAO inhibitor.",tramadol:"Tramadol is an opioid that blocks serotonin reuptake.",
  meperidine:"Meperidine is an opioid with serotonin activity.",methyleneblue:"Methylene blue is an MAO inhibitor.",dextromethorphan:"Dextromethorphan is a cough suppressant with serotonin activity.",fentanyl:"Fentanyl is an opioid.",
  lithium:"Lithium is a mood stabilizer.",phentolamine:"Phentolamine is for an MAOI hypertensive crisis.",albuterol:"Albuterol opens the airways in asthma.",
- glycopyrrolate:"Glycopyrrolate is an anticholinergic that doesn't reach the brain.",ketamine:"Ketamine is an anesthetic.",thiamine:"Thiamine is for Wernicke's encephalopathy."};
+ glycopyrrolate:"Glycopyrrolate is an anticholinergic that doesn't reach the brain.",ketamine:"Ketamine is an anesthetic.",thiamine:"Thiamine is for Wernicke's encephalopathy.",
+ filgrastim:"Filgrastim (G-CSF) boosts neutrophils.",cefepime:"Cefepime is a broad-spectrum IV antibiotic.",piptazo:"Piperacillin-tazobactam is a broad-spectrum IV antibiotic.",meropenem:"Meropenem is a broad-spectrum IV antibiotic.",vancomycin:"Vancomycin is an IV antibiotic for MRSA.",amoxicillin:"Amoxicillin is an oral antibiotic."};
 for(const d of APS)if(!DNOTE[d])DNOTE[d]=d[0].toUpperCase()+d.slice(1)+" is a dopamine-blocking antipsychotic.";
 const SNOTE={
  dystonia:"Acute dystonia is a sustained, painful spasm (neck, eyes, jaw, throat) within hours to days.",torticollis:"Torticollis is dystonia of the neck.",oculogyric:"An oculogyric crisis is dystonia of the eyes.",trismus:"Trismus is dystonia of the jaw.",laryngeal:"Laryngeal dystonia is a spasm of the throat.",
@@ -666,7 +735,7 @@ const SNOTE={
  catatonia:"Catatonia is mutism, posturing and staring.",anxiety:"Think about what was just started. New restlessness or movements after a drug change are a side effect until proven otherwise.",
  seizure:"A seizure doesn't fit: look at what he can still do.",conversion:"Rule out the drug reaction first: something was just started.",rls:"Restless legs are worse at night and lying down.",
  sepsis:"Infection can cause fever, but look at what was just started.",tetanus:"Tetanus follows a wound, not a new medicine.",anaphylaxis:"Anaphylaxis brings hives, swelling and low blood pressure.",heat:"Heat illness raises the risk, but look at what was just started.",
- pd:"Parkinson's disease comes on slowly over years, without a new drug.",depression:"Look at the timing and the body: a masklike face with tremor and stiffness after a dose increase is a side effect.",
+ pd:"Parkinson's disease comes on slowly over years, without a new drug.",depression:"Look at the timing and the body: a masklike face with tremor and stiffness after a dose increase is a side effect.",neutro:"Severe neutropenia comes from clozapine or carbamazepine, with a fever and a low ANC.",myocarditis:"Clozapine myocarditis comes in the first weeks, with chest pain, a racing heart and a high troponin.",
  eps:"Think beyond EPS."};
 const SIGN={torticollis:"torticollis (neck)",oculogyric:"an oculogyric crisis (eyes)",trismus:"trismus (jaw)",laryngeal:"laryngeal dystonia (throat)"};
 const DYS=new Set(["dystonia","torticollis","oculogyric","trismus","laryngeal"]);
@@ -713,6 +782,7 @@ function gradeDrug(text,C){
   const h=hits.find(x=>acc.includes(x.id));
   if(h)return {r:"ok",msg:"✓ "+gname(h.id)+(C.also&&C.also[h.id]?" · "+C.also[h.id]:"")};
   const hx=hits.find(x=>okx[x.id]);if(hx)return {r:"ok",msg:okx[hx.id]};
+  const hc=hits.find(x=>C.classOk&&C.classOk[x.id]);if(hc)return {r:"ok",msg:C.classOk[hc.id]};
   if(STOPI.test(t))return {r:"nudge",msg:"Yes, stopping or lowering the culprit is part of the plan. Now name the drug that treats this."};
   const hh=hits.find(x=>half[x.id]);if(hh)return {r:"nudge",msg:"💡 "+half[hh.id]};
   const cl=hits.find(x=>x.kind==="class");
@@ -811,7 +881,24 @@ const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 let toastT=0;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const thumbOf=c=>c.img;
+const thumbOf=c=>c.thumb||c.img;
+/* ---------- lab sheet (symptom visual when a case has labs) and ANC trend chart ---------- */
+function labSheet(C){const L=C.labs;
+  return `<div class="ph labsheet hide" id="phSym" role="img" aria-label="${esc(C.alt)}"><div class="lsh"><b>${esc(L.title)}</b><small>${esc(L.sub)}</small></div>
+    <table>${L.rows.map(([n,v,r,f])=>`<tr class="${f?"flag "+f.toLowerCase():""}"><td>${esc(n)}</td><td class="v">${esc(v)}${f?` <i>${esc(f)}</i>`:""}</td><td class="rr">${esc(r)}</td></tr>`).join("")}</table>
+    <div class="lflag">${esc(L.flag)}</div></div>`}
+function ancChart(ch){
+  const W=340,H=200,pl=40,pr=8,pt=14,pb=26,max=5000,n=ch.pts.length,bw=(W-pl-pr)/n;
+  const y=v=>pt+(H-pt-pb)*(1-Math.min(v,max)/max);
+  const col=v=>v>=1500?"#2e9d6a":v>=1000?"#d4a017":v>=500?"#e07a2b":"#d0342c";
+  const line=(v,c,t)=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${pl-4}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="${c}" font-weight="700">${v.toLocaleString()}</text>`;
+  const bars=ch.pts.map(([lab,v],i)=>{const x=pl+i*bw+bw*.16,w=bw*.68,last=i===n-1;
+    return `<rect x="${x}" y="${y(v)}" width="${w}" height="${H-pb-y(v)}" rx="3" fill="${col(v)}"/>`+
+      `<text x="${x+w/2}" y="${H-pb+14}" text-anchor="middle" font-size="${last?10:10.5}" font-weight="${last?800:500}" fill="currentColor">${esc(lab)}</text>`+
+      (last?`<text x="${x+w/2}" y="${y(v)-5}" text-anchor="middle" font-size="12" font-weight="800" fill="${col(v)}">${v}</text>`:"")}).join("");
+  return `<div class="clip"><p>${esc(ch.label)}</p><svg class="anc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly ANC falling from ${ch.pts[0][1]} to ${ch.pts[n-1][1]}">${bars}${line(1500,"#2e9d6a")}${line(1000,"#d4a017")}${line(500,"#d0342c")}</svg>
+    <p class="credit">🟢 1,500+ normal · 🟡 1,000–1,499 mild · 🟠 500–999 moderate · 🔴 under 500 severe</p></div>`}
+
 const BADGE={0:"🆕",1:"⭐",2:"↩︎",3:"✓"};
 const STLINE={0:"New",1:"Solved on the first try",2:"Come back to this one",3:"Solved after a look-up"};
 
@@ -955,7 +1042,7 @@ function openCase(id){
   app.innerHTML=`<div class="top"><button class="ghost" id="home" type="button">‹ Cases</button><span class="pos">Case ${pos} of ${total}</span><button class="ghost" id="snd" type="button" aria-label="Sound">${soundOn?"🔊":"🔇"}</button></div>
   <div class="media" id="media">
     <img class="ph" id="phBase" src="${url(IMG.okay)}" alt="${esc(OKAY_ALT)}">
-    <img class="ph hide" id="phSym" src="${url(C.img)}" alt="${esc(C.alt)}" style="object-position:${C.pos||"50% 50%"}">
+    ${C.labs?labSheet(C):`<img class="ph hide" id="phSym" src="${url(C.img)}" alt="${esc(C.alt)}" style="object-position:${C.pos||"50% 50%"}">`}
     <div class="cap" id="cap"></div>
     <div class="wait" id="wait" role="status"><div class="hg" aria-hidden="true">⏳</div><div class="wt" id="wt"></div><div class="wbar"><span></span></div><small>Tap to skip</small></div>
   </div>
@@ -975,6 +1062,7 @@ function openCase(id){
       <span class="when">⏳ ${esc(C.when)}</span>
       <p class="scene">${esc(C.scene)}</p>
       <div class="vit">${vitHTML(C.vit)}</div>
+      ${C.chart?ancChart(C.chart):""}
       ${C.pic?`<div class="clip"><p>${esc(C.pic.label)}</p><img class="pic" src="${url(C.pic.src)}" alt="${esc(C.pic.alt)}" loading="lazy"><p class="credit">${C.pic.credit}</p></div>`:""}
       ${C.clip?`<div class="clip"><p>${esc(C.clip.label)}</p><video id="clip" src="${url(C.clip.src)}" poster="${url(C.clip.poster)}" muted playsinline loop controls preload="metadata" aria-label="${esc(C.clip.alt)}"></video>
         <p class="credit">Video: <a href="https://commons.wikimedia.org/wiki/File:ClonusfromSS_(edited).webm">David Juurlink</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons</p></div>`:""}
@@ -983,7 +1071,7 @@ function openCase(id){
       ${C.orders.map((o,k)=>`<div class="ord" id="ord${k}"><p>${esc(o.t)}</p><div class="two"><button type="button" data-ord="${k}" data-v="stop">✋ Stop it</button><button type="button" data-ord="${k}" data-v="ok">👍 Go ahead</button></div><div class="say" id="say${k}"></div></div>`).join("")}</div>`:""}
     <div class="card" id="formCard" hidden>
       <p class="kick">✍️ Your call</p>
-      <div class="fld"><label class="lbl" for="fDrug">💊 What drug treats this?</label>
+      <div class="fld"><label class="lbl" for="fDrug">${esc(C.drugQ||"💊 What drug treats this?")}</label>
         <input class="ans" id="fDrug" data-f="drug" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="Drug name">
         <div class="note" id="n-drug"></div></div>
       <div class="fld"><label class="lbl" for="fSyn">🩺 What did ${esc(C.cause)} cause?</label>
@@ -1012,6 +1100,7 @@ function giveDrug(){
   const tm=setTimeout(fin,dur);w.onclick=fin;
 }
 function showSymptoms(){
+  if(!cur||cur.ended)return;
   const C=cur.C;
   $("phSym").classList.remove("hide");sfx.reveal();
   if(C.credit)$("mcredit").hidden=false;
@@ -1103,6 +1192,7 @@ function comeBackLater(){
 }
 function solve(){
   const C=cur.C,first=!cur.miss;cur.ended=true;
+  const wv=$("wait");if(wv){wv.classList.remove("on");wv.onclick=null}
   document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
   setStatus(C.id,first?1:3);run.results[C.id]=first?"first":"after";
   $("phSym").classList.add("hide");const cp=$("cap");cp.textContent=C.okCap;cp.classList.add("show");$("mcredit").hidden=true;
