@@ -195,6 +195,45 @@ body.incase .foot{display:none}
 @keyframes flip{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(180deg)}}
 @keyframes fill{to{width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- menu, terms of use ---------- */
+.hero.withmenu{position:relative}
+.hero.withmenu h1{padding-right:48px}
+.menuwrap{position:absolute;top:0;right:0;z-index:30}
+.menubtn{width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;border-radius:11px;color:var(--text)}
+.menubtn svg{width:20px;height:20px}
+.menubtn[aria-expanded="true"]{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+.menu{position:absolute;right:0;top:46px;min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #00000033;padding:5px;display:flex;flex-direction:column;gap:2px}
+.menu button,.menulink{display:flex;align-items:center;gap:9px;min-height:42px;padding:8px 10px;border:0;border-radius:8px;background:transparent;text-align:left;font-size:14.5px;font-weight:650;color:var(--text);text-decoration:none}
+.menu button span,.menulink span{font-size:17px}
+.menulink{color:var(--accent);font-weight:700}
+.menulink i{margin-left:auto;font-style:normal;color:var(--muted)}
+.menu button:active,.menulink:active{background:var(--soft)}
+.menusep{height:1px;background:var(--line);margin:3px 8px}
+body.gated{overflow:hidden}
+.tgate{position:fixed;inset:0;z-index:300;display:flex;justify-content:center;align-items:flex-start;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:color-mix(in srgb,var(--bg) 55%,#000a);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.tgbox{width:100%;max-width:560px;margin:auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px #0005;padding:18px 16px 16px}
+.tgbox h2{margin:0 0 4px;font:800 21px/1.25 var(--round);outline:none}
+.tglead{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--muted)}
+.tsum{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tsum li{display:flex;gap:9px;font-size:14px;line-height:1.42}
+.tsum li>i{flex:none;width:1.4em;font-style:normal;text-align:center}
+.tgfull{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.tgfull summary{min-height:44px;display:flex;align-items:center;list-style:none;font-weight:700;color:var(--accent);cursor:pointer}
+.tgfull summary::-webkit-details-marker{display:none}
+.tgfull summary::after{content:"";width:7px;height:7px;margin:0 4px 0 auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.tgfull[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.tgfull .terms{padding-bottom:6px}
+.tgchk{display:flex;gap:11px;align-items:flex-start;margin:12px 0;padding:11px 12px;border-radius:12px;background:var(--soft);font-size:14.5px;line-height:1.42;cursor:pointer}
+.tgchk input{flex:none;width:24px;height:24px;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
+#tgGo{width:100%;font-size:16px}
+.terms h3{margin:14px 0 4px;font:800 14.5px/1.3 var(--round)}
+.terms p,.terms li{font-size:13.5px;line-height:1.5}
+.terms p{margin:0 0 7px}
+.terms ul{margin:0 0 7px;padding-left:18px}
+.terms li{margin:0 0 4px}
+.terms h3:first-child{margin-top:0}
+.tstat{margin:10px 2px 0;font-size:13.5px;font-weight:700;color:var(--good)}
+.linkbtn{min-height:0;padding:0;border:0;border-radius:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -207,11 +246,64 @@ body.incase .foot{display:none}
     <button id="reset" class="danger wide" type="button">Clear saved progress (cookie)</button>
   </div>
   <p class="muted">Progress is kept in a cookie on this device (with a browser-storage copy). Safari can erase site data after about a week without a visit, so add the page to your Home Screen and copy a backup code now and then.</p>
+  <p class="muted">For study and exam review only, not medical advice. <button type="button" class="linkbtn" id="termsLink">Terms of use</button> · <a href="https://mjweiss1936-design.github.io/german-emoji-flashcards/pmhnp/">Board Review App</a> (flashcards, drills and labs)</p>
   <p class="muted">Cases are original study prompts. Facts and page numbers come from the <em>PMHNP Review and Resource Manual</em>, 5th ed. (Neal; ANA/APNA). Treatment details the manual doesn't cover follow standard references such as the APA schizophrenia guideline. Check doses against current references before using anything in practice.</p>
   <p class="muted">Patient pictures are AI-generated (Grok). Clonus video: <a href="https://commons.wikimedia.org/wiki/File:ClonusfromSS_(edited).webm">David Juurlink</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons, converted to MP4. Dilated pupils: <a href="https://commons.wikimedia.org/wiki/File:Dilated_pupils_2006_(cropped).jpg">Nutschig at English Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons, resized.</p>
   <div class="refresh"><button id="refreshApp" type="button">🔄 Refresh to get the latest version</button></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
+<template id="termsSum"><ul class="tsum">
+<li><i>📚</i><span><b>For study and exam review only.</b> The cases are made-up teaching scenarios, not medical advice, and they do not replace your clinical judgment, current guidelines, official prescribing information or your workplace’s policies.</span></li>
+<li><i>⚠️</i><span><b>It may contain mistakes or be out of date.</b> It is provided “as is,” with no warranty of any kind. Check anything important against a primary source before you rely on it.</span></li>
+<li><i>🏷️</i><span><b>An independent, unofficial study aid.</b> It is not connected with or endorsed by ANCC, ANA, APNA or any textbook author or publisher. It holds no real exam questions and can’t promise a passing score.</span></li>
+<li><i>🚑</i><span><b>Not for emergencies.</b> In the US, call 911, or call or text 988 for a mental health crisis.</span></li>
+<li><i>🔒</i><span><b>Your progress stays on your device.</b> No account, no ads, no tracking. Never enter patient information.</span></li>
+</ul></template>
+<template id="termsFull"><h3>1. Agreeing to these terms</h3>
+<p>By using this site (“the app”) you agree to these Terms of Use. If you don’t agree, please don’t use the app. You are asked to agree once, and your answer is saved on your device. These terms may change; the date at the top shows the latest version. Using the app after a change means you accept the new version, and an important change may ask you to agree again.</p>
+<h3>2. Education only, not medical advice</h3>
+<p>The app is a study aid for nurses, nurse practitioners and other clinicians reviewing for board certification. Its cases, drug review, mnemonics and feedback give general information. They are not advice about the diagnosis or treatment of any person.</p>
+<p>The patients and their stories are fictional, and the patient pictures are AI-generated. Any resemblance to real people is coincidental. What happens in a case, including whether to call 911, is simplified for teaching and is not a rule for every real situation.</p>
+<p>You are responsible for your own clinical decisions. Base them on your training and judgment, current guidelines, the official prescribing information for each drug, and your organization’s policies. If you are a patient or family member, talk with your own clinician, and never delay or stop care because of something you read here.</p>
+<h3>3. No clinician–patient relationship</h3>
+<p>Using the app does not create a clinician–patient relationship, or any other professional relationship, between you and the person who made it.</p>
+<h3>4. Emergencies</h3>
+<p>Nobody monitors the app, and it can’t respond to anyone. In an emergency, call 911 (in the US) or go to the nearest emergency department. For a mental health or suicidal crisis in the US, call or text 988.</p>
+<h3>5. Accuracy and no warranties</h3>
+<p>The content was written by an individual while studying, and it may contain errors, omissions or outdated information. Memory cues and mnemonics simplify on purpose. Doses, lab ranges, cutoffs and guidelines differ between sources and change over time.</p>
+<p>The app and all of its content are provided “as is” and “as available,” without warranties of any kind, express or implied. This includes any warranty of accuracy, completeness, timeliness, merchantability, fitness for a particular purpose or non-infringement. There is also no promise that the app will be available, error-free or free of harmful components.</p>
+<h3>6. Exam prep and no affiliation</h3>
+<p>The app is independent and unofficial. It is not affiliated with, sponsored by or endorsed by the American Nurses Credentialing Center (ANCC), the American Nurses Association (ANA), the American Psychiatric Nurses Association (APNA), the authors or publishers of any book or manual it mentions, or any drug maker. It does not contain actual exam questions. Page references are there so you can check the original source yourself. Nothing here guarantees any result on any exam.</p>
+<p>Exam names, book titles, organization names and drug brand names belong to their owners. Mentioning them does not imply endorsement.</p>
+<h3>7. Limitation of liability</h3>
+<p>To the fullest extent the law allows, the person who made the app, and anyone who helped, will not be liable for any damages of any kind. This includes direct, indirect, incidental, special or consequential damages, personal injury, harm to a patient, exam results or lost data. It applies to anything that comes from using the app, being unable to use it, or relying on its content, even if the possibility of such damages was known. You use the app at your own risk.</p>
+<h3>8. Indemnity</h3>
+<p>You agree to hold harmless the person who made the app from any claim that comes from your use of the app or your breaking these terms.</p>
+<h3>9. Links and outside content</h3>
+<p>Links to guidelines, articles and other sites are a convenience only. Those sites are not controlled or endorsed here, and there is no responsibility for their content, accuracy or availability. Photos and videos from Wikimedia Commons are used under their licenses and credited at the bottom of the app.</p>
+<h3>10. Your data and privacy</h3>
+<ul>
+<li>There are no accounts, ads or analytics.</li>
+<li>Your progress (which cases you have solved, the review you have seen and your sound setting) and your agreement to these terms are saved in cookies and browser storage on your device. They are not sent anywhere. “Clear saved progress” erases your progress but keeps your agreement. Clearing your browser’s site data erases both.</li>
+<li>The site is hosted on GitHub Pages. Like any web host, GitHub may log technical details such as your IP address.</li>
+<li>Never type patient information anywhere in the app.</li>
+</ul>
+<h3>11. Fair use of the app</h3>
+<p>Use the app for your own personal, non-commercial study. Please don’t sell the content or republish it as your own.</p>
+<h3>12. Changes and availability</h3>
+<p>The app and its content may be changed, updated or removed, or the app taken offline, at any time and without notice.</p>
+<h3>13. General</h3>
+<p>If any part of these terms can’t be enforced, the rest still applies. Choosing not to enforce a term once does not waive it. These terms are the whole agreement about your use of the app. The disclaimers and limits of liability continue to apply after you stop using it.</p></template>
+<div id="termsGate" class="tgate" role="dialog" aria-modal="true" aria-labelledby="tgTitle" hidden>
+<div class="tgbox">
+<h2 id="tgTitle" tabindex="-1">Before you start</h2>
+<p class="tglead">This free study app comes with a few terms. Please read them and agree once. Your answer is saved on this device, so you won’t be asked again.</p>
+<div id="tgSum"></div>
+<details class="tgfull"><summary>Read the full Terms of Use</summary><div id="tgText" class="terms"></div></details>
+<label class="tgchk"><input type="checkbox" id="tgAgree"><span>I have read and agree to the Terms of Use. I understand this app is for education only and is not medical advice.</span></label>
+<button id="tgGo" class="primary" type="button" disabled>Agree and continue</button>
+</div>
+</div>
 
 <script>
 'use strict';
@@ -988,7 +1080,13 @@ let run=null, cur=null;
 function renderHome(){
   document.body.classList.remove("incase");cur=null;
   const n=CASES.length,first=CASES.filter(c=>st(c.id)===1).length,solved=CASES.filter(c=>isDone(c.id)).length,later=CASES.filter(c=>st(c.id)===2).length,todo=n-solved;
-  app.innerHTML=`<header class="hero">
+  app.innerHTML=`<header class="hero withmenu">
+    <div class="menuwrap"><button id="menuBtn" class="menubtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div id="menu" class="menu" role="menu" aria-label="Menu" hidden>
+        <button id="termsBtn" role="menuitem" type="button"><span>📜</span>Terms of use</button>
+        <div class="menusep" role="separator"></div>
+        <a class="menulink" role="menuitem" href="https://mjweiss1936-design.github.io/german-emoji-flashcards/pmhnp/"><span>🧠</span>Board Review App<i aria-hidden="true">↗</i></a>
+      </div></div>
     <h1>🚨 Can't-Miss Cases</h1>
     <p class="sub">PMHNP · Your clinic · Give the drug, see what happens, then act</p>
     <div class="stats"><span>${solved} of ${n} solved</span><span class="good">⭐ ${first} on the first try</span>${later?`<span class="bad">↩︎ ${later} to finish</span>`:""}</div>
@@ -1227,11 +1325,13 @@ function renderSummary(){
 /* ---------- events ---------- */
 app.addEventListener("click",e=>{
   const t=e.target.closest("button,[data-open]");if(!t)return;
+  if(t.id==="menuBtn")return setMenu($("menu").hidden);
+  if(t.id==="termsBtn")return renderTerms();
   if(t.id==="go")return startRun();
   if(t.id==="start"||t.id==="rev")return renderReview();
   if(t.dataset.indPick)return pickInd(t.dataset.indPick);
   if(t.dataset.open)return startRun(+t.dataset.open);
-  if(t.id==="home"){if(cur&&!cur.ended&&cur.miss&&!isDone(cur.id))setStatus(cur.id,2);return renderHome()}
+  if(t.id==="home"||t.id==="homeEnd"){if(cur&&!cur.ended&&cur.miss&&!isDone(cur.id))setStatus(cur.id,2);return renderHome()}
   if(t.id==="snd"){soundOn=!soundOn;setCookie(SK,soundOn?"1":"0");lsSet(SK,soundOn?"1":"0");t.textContent=soundOn?"🔊":"🔇";if(soundOn)sfx.pick();return}
   if(t.id==="give")return giveDrug();
   if(t.dataset.ord!=null)return pickOrder(+t.dataset.ord,t.dataset.v);
@@ -1251,12 +1351,54 @@ app.addEventListener("keydown",e=>{
 });
 app.addEventListener("input",e=>{if(e.target.matches("input.ans")){e.target.classList.remove("bad");const f=e.target.dataset.f,n=$("n-"+f);if(n&&n.classList.contains("bad"))setNote(f,"","")}});
 
+/* ---------- menu (home screen) ---------- */
+function setMenu(open){const m=$("menu"),b=$("menuBtn");if(!m||!b)return;m.hidden=!open;b.setAttribute("aria-expanded",String(open))}
+document.addEventListener("click",e=>{const m=$("menu");if(m&&!m.hidden&&!e.target.closest(".menuwrap"))setMenu(false)});
+document.addEventListener("keydown",e=>{const m=$("menu");if(e.key==="Escape"&&m&&!m.hidden){setMenu(false);$("menuBtn").focus()}});
+
+/* ---------- terms of use: agree once; kept in its own cookie, so "Clear saved progress" leaves it alone ---------- */
+const TERMS_V="2026-12-13", TERMS_DATE="December 13, 2026", TCK="cantmiss_terms", TLS="cantmiss-terms-v1";
+function termsDay(){const [v,d]=(getCookie(TCK)||lsGet(TLS)||"").split("|");return v===TERMS_V?(d||v):null}
+function termsKeep(day){const v=TERMS_V+"|"+day;setCookie(TCK,v);lsSet(TLS,v)}
+function renderTerms(){
+  document.body.classList.add("incase");cur=null;
+  const d=termsDay(), dt=d&&new Date(d+"T12:00:00");
+  app.innerHTML=`<div class="top"><button class="ghost" id="home" type="button">‹ Cases</button><span class="pos">Terms of use</span><span style="width:60px"></span></div>
+  <header class="hero"><h1>📜 Terms of use</h1><p class="sub">Last updated ${TERMS_DATE}</p></header>
+  ${dt&&!isNaN(dt)?`<p class="tstat">✓ You agreed to these terms on ${esc(dt.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}))}.</p>`:""}
+  <div class="card">${$("termsSum").innerHTML}</div>
+  <div class="card terms">${$("termsFull").innerHTML}</div>
+  <button class="primary big" id="homeEnd" type="button">‹ Back to the cases</button>`;
+  scrollTo(0,0);
+}
+function termsGate(){
+  const day=termsDay();
+  /* Safari can expire cookies set by a page after 7 days, so each visit saves the agreement again. */
+  if(day){termsKeep(day);return}
+  $("tgSum").innerHTML=$("termsSum").innerHTML;$("tgText").innerHTML=$("termsFull").innerHTML;
+  const g=$("termsGate"), box=$("tgAgree"), go=$("tgGo"), behind=[$("app"),$("foot")];
+  g.hidden=false;document.body.classList.add("gated");
+  for(const el of behind){el.inert=true;el.setAttribute("aria-hidden","true")}
+  box.checked=false;go.disabled=true;
+  box.onchange=()=>{go.disabled=!box.checked};
+  go.onclick=()=>{
+    if(!box.checked)return;
+    const t=new Date(), z=n=>String(n).padStart(2,"0");
+    termsKeep(`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`);
+    g.hidden=true;document.body.classList.remove("gated");
+    for(const el of behind){el.inert=false;el.removeAttribute("aria-hidden")}
+  };
+  $("tgTitle").focus({preventScroll:true});
+}
+$("termsLink").onclick=renderTerms;
+
 $("copyCode").onclick=async()=>{const code=encode();try{await navigator.clipboard.writeText(code);toast("📋 Backup code copied: "+code)}catch(e){prompt("Copy this backup code:",code)}};
 $("restore").onclick=()=>{const v=prompt("Paste your backup code (it starts with c1.):");if(v==null)return;const p=decode(v);if(!p)return toast("⚠︎ That code didn't work.");prog=p;save();renderHome();toast("✓ Progress restored.")};
 $("reset").onclick=()=>{if(!confirm("Clear all saved progress on this device? This can't be undone."))return;prog={};delCookie(CK);lsDel(LK);save();renderHome();toast("Progress cleared.")};
 $("refreshApp").onclick=()=>{$("refreshApp").textContent="Refreshing…";location.replace(location.pathname+"?r="+Date.now())};
 
 load();save();renderHome();
+termsGate();
 </script>
 </body>
 </html>
